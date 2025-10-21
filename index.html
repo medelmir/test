@@ -1,0 +1,3495 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpo Padel - Documentation Projet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .navbar-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar-link:hover,
+        .navbar-link.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* CONTENT */
+        .content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CAHIER DES CHARGES STYLES */
+        .cdc h1 {
+            color: #1e40af;
+            font-size: 2.5rem;
+            border-bottom: 3px solid #1e40af;
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .cdc h2 {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            margin: 1.5rem 0 1rem 0;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .cdc h3 {
+            color: #475569;
+            font-size: 1.3rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .cdc table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .cdc th {
+            background-color: #1e40af;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        .cdc td {
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem;
+        }
+
+        .cdc tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .cdc .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .cdc .warning-box {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .cdc .danger-box {
+            background-color: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .cdc pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+        }
+
+        .cdc code {
+            background-color: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .cdc ul, .cdc ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .cdc li {
+            margin: 0.5rem 0;
+        }
+
+        /* STARTER KIT STYLES */
+        .starter-kit h1 {
+            color: #1e40af;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .starter-kit h2 {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .starter-kit h3 {
+            color: #475569;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .starter-kit pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .starter-kit code {
+            background-color: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .starter-kit ul {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .starter-kit li {
+            margin: 0.5rem 0;
+        }
+
+        .starter-kit .badge {
+            background-color: #10b981;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .navbar-menu {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .page {
+                padding: 1rem;
+            }
+
+            .cdc h1 {
+                font-size: 1.8rem;
+            }
+
+            .cdc h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <span>🎾</span>
+                <span>Corpo Padel</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#" class="navbar-link active" data-page="home">Accueil</a></li>
+                <li><a href="#" class="navbar-link" data-page="cahier">Cahier des charges</a></li>
+                <li><a href="#" class="navbar-link" data-page="starter">Starter Kit</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <!-- HOME PAGE -->
+        <div id="home" class="page cdc">
+            <div class="hero">
+                <div class="hero-icon">🎾</div>
+                <h1>Projet Corpo Padel</h1>
+                <p>Documentation complète pour votre projet pédagogique</p>
+                <p style="font-size: 1rem; margin-top: 1rem;">Test et Sécurité - Qualité Logiciel - Polytech Tours</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h2 style="color: #1e40af; margin-bottom: 1rem;">📄 Cahier des charges</h2>
+                    <p>Document complet avec toutes les spécifications fonctionnelles, techniques et de sécurité.</p>
+                    <ul style="margin: 1rem 0;">
+                        <li>Spécifications fonctionnelles détaillées</li>
+                        <li>Architecture technique complète</li>
+                        <li>Exigences de sécurité</li>
+                        <li>Guide des tests</li>
+                        <li>Critères d'évaluation</li>
+                    </ul>
+                    <a href="#" onclick="navigateTo('cahier'); return false;" style="display: inline-block; background: #1e40af; color: white; padding: 0.8rem 1.5rem; border-radius: 5px; text-decoration: none; margin-top: 1rem;">Consulter →</a>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h2 style="color: #1e40af; margin-bottom: 1rem;">💻 Starter Kit</h2>
+                    <p>Kit de démarrage prêt à l'emploi avec backend FastAPI et frontend VueJS configurés.</p>
+                    <ul style="margin: 1rem 0;">
+                        <li>Authentification JWT fonctionnelle</li>
+                        <li>Anti-brute force implémenté</li>
+                        <li>Structure complète backend/frontend</li>
+                        <li>Tests unitaires et E2E</li>
+                        <li>README multi-OS</li>
+                    </ul>
+                    <a href="#" onclick="navigateTo('starter'); return false;" style="display: inline-block; background: #1e40af; color: white; padding: 0.8rem 1.5rem; border-radius: 5px; text-decoration: none; margin-top: 1rem;">Consulter →</a>
+                </div>
+            </div>
+
+            <div style="background: #eff6ff; padding: 2rem; border-radius: 10px; margin: 2rem 0; border-left: 5px solid #3b82f6;">
+                <h3 style="color: #1e40af; margin-bottom: 1rem;">🎯 Informations pratiques</h3>
+                <p><strong>Durée du projet :</strong> 12 heures (développement + tests + rapport)</p>
+                <p><strong>Stack imposée :</strong> VueJS 3 + FastAPI + SQLite</p>
+                <p><strong>Repository GitHub :</strong> <a href="https://github.com/AndreyPividori/PolytechTours-PadelStarterKit" target="_blank" style="color: #1e40af;">https://github.com/AndreyPividori/PolytechTours-PadelStarterKit</a></p>
+                <p><strong>Compte de test :</strong> admin@padel.com / Admin@2025!</p>
+            </div>
+        </div>
+
+        <!-- CAHIER DES CHARGES PAGE -->
+        <div id="cahier" class="page active cdc">
+            <h1>📄 Cahier des Charges - Application Corpo Padel</h1>
+            
+            <div class="cover">
+    <h1>CAHIER DES CHARGES</h1>
+    <h2>Application de Gestion de Tournois<br>Corpo Padel</h2>
+    
+    <div style="margin: 80px 0;">
+        <svg width="200" height="200" viewBox="0 0 200 200" style="display: inline-block;">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#1e40af" stroke-width="4"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="#3b82f6" stroke-width="3"/>
+            <rect x="60" y="85" width="80" height="30" fill="#1e40af" rx="5"/>
+            <circle cx="75" cy="60" r="8" fill="#f59e0b"/>
+            <circle cx="125" cy="60" r="8" fill="#f59e0b"/>
+        </svg>
+    </div>
+    
+    <div class="metadata">
+        <p><strong>Projet Pédagogique</strong></p>
+        <p>Test et Sécurité - Qualité Logiciel - Polytech Tours</p>
+        <p>Durée : 12 heures</p>
+        <p>Version 1.0 - Octobre 2025</p>
+    </div>
+</div>
+
+<!-- TABLE DES MATIÈRES -->
+<div class="toc">
+    <h1>Table des Matières</h1>
+    
+    <ul>
+        <li class="level1">1. Introduction</li>
+        <li class="level2">1.1 Contexte du projet</li>
+        <li class="level2">1.2 Objectifs pédagogiques</li>
+        <li class="level2">1.3 Glossaire</li>
+        
+        <li class="level1">2. Spécifications Fonctionnelles</li>
+        <li class="level2">2.1 Gestion des rôles et authentification</li>
+        <li class="level2">2.2 Page d'accueil</li>
+        <li class="level2">2.3 Planning</li>
+        <li class="level2">2.4 Matchs</li>
+        <li class="level2">2.5 Résultats</li>
+        <li class="level2">2.6 Administration</li>
+        <li class="level2">2.7 Profil</li>
+        
+        <li class="level1">3. Spécifications Techniques</li>
+        <li class="level2">3.1 Architecture système</li>
+        <li class="level2">3.2 Stack technologique</li>
+        <li class="level2">3.3 Modèle de données</li>
+        <li class="level2">3.4 API REST</li>
+        <li class="level2">3.5 Formats et contraintes</li>
+        
+        <li class="level1">4. Exigences de Sécurité</li>
+        <li class="level2">4.1 Authentification et autorisation</li>
+        <li class="level2">4.2 Protection contre les attaques</li>
+        <li class="level2">4.3 Validation des données</li>
+        <li class="level2">4.4 Gestion des mots de passe</li>
+        
+        <li class="level1">5. Spécifications des Tests</li>
+        <li class="level2">5.1 Tests unitaires</li>
+        <li class="level2">5.2 Tests End-to-End</li>
+        <li class="level2">5.3 Tests de sécurité OWASP</li>
+        
+        <li class="level1">6. Livrables et Évaluation</li>
+        <li class="level2">6.1 Livrables attendus</li>
+        <li class="level2">6.2 Critères d'évaluation</li>
+        
+        <li class="level1">7. Annexes</li>
+    </ul>
+</div>
+
+<!-- CONTENU -->
+<h1>1. Introduction</h1>
+
+<h2>1.1 Contexte du projet</h2>
+
+<p>Ce projet pédagogique s'inscrit dans le cadre d'un cours de test et sécurité pour étudiants ingénieurs. L'objectif est de développer une application web complète pour gérer les tournois de padel corporatifs d'une entreprise.</p>
+
+<div class="info-box">
+    <strong>Durée totale :</strong> 12 heures (développement + tests + rapport)<br>
+    <strong>Travail :</strong> De 4 à 6 personnes par groupe<br>
+    <strong>Modalité :</strong> Projet noté avec rendu de code et rapport
+</div>
+
+<p>L'application doit permettre aux administrateurs de gérer l'ensemble des tournois (planification, équipes, résultats) et aux joueurs de suivre leur progression et leurs prochains matchs.</p>
+
+<h2>1.2 Objectifs pédagogiques</h2>
+
+<p>Ce projet vous permettra de mettre en pratique les compétences suivantes :</p>
+
+<ul>
+    <li><strong>Développement Full-Stack :</strong> Créer une application complète avec frontend VueJS et backend FastAPI</li>
+    <li><strong>Tests automatisés :</strong> Implémenter des tests unitaires (Python) et End-to-End (Cypress)</li>
+    <li><strong>Sécurité applicative :</strong> Mettre en œuvre les bonnes pratiques de sécurité (validation, XSS, authentification)</li>
+    <li><strong>Gestion de base de données :</strong> Concevoir et manipuler un schéma de données cohérent</li>
+    <li><strong>Documentation :</strong> Rédiger un rapport technique complet</li>
+</ul>
+
+<h2>1.3 Glossaire</h2>
+
+<table>
+    <tr>
+        <th>Terme</th>
+        <th>Définition</th>
+    </tr>
+    <tr>
+        <td><strong>Padel</strong></td>
+        <td>Sport de raquette combinant des éléments du tennis et du squash, joué en double sur un court fermé</td>
+    </tr>
+    <tr>
+        <td><strong>Corpo</strong></td>
+        <td>Abréviation de "corporatif", désigne un tournoi inter-entreprises</td>
+    </tr>
+    <tr>
+        <td><strong>Poule</strong></td>
+        <td>Groupe de 6 équipes qui s'affrontent dans un système de championnat</td>
+    </tr>
+    <tr>
+        <td><strong>Équipe</strong></td>
+        <td>Binôme de joueurs représentant une entreprise</td>
+    </tr>
+    <tr>
+        <td><strong>Événement</strong></td>
+        <td>Créneau de jeu regroupant 1 à 3 matchs à une date et heure données</td>
+    </tr>
+    <tr>
+        <td><strong>Piste</strong></td>
+        <td>Terrain de padel identifié par un numéro</td>
+    </tr>
+    <tr>
+        <td><strong>Saison</strong></td>
+        <td>Période annuelle d'un tournoi (du 1er septembre au 31 août)</td>
+    </tr>
+    <tr>
+        <td><strong>Licence</strong></td>
+        <td>Numéro d'identification unique d'un joueur (format : LXXXXXX où X est un chiffre)</td>
+    </tr>
+</table>
+
+<h1>2. Spécifications Fonctionnelles</h1>
+
+<h2>2.1 Gestion des rôles et authentification</h2>
+
+<h3>2.1.1 Les trois rôles</h3>
+
+<table>
+    <tr>
+        <th>Rôle</th>
+        <th>Description</th>
+        <th>Accès</th>
+    </tr>
+    <tr>
+        <td><strong>Visiteur</strong></td>
+        <td>Utilisateur non authentifié</td>
+        <td>Page d'accueil uniquement</td>
+    </tr>
+    <tr>
+        <td><strong>Joueur</strong></td>
+        <td>Joueur inscrit dans au moins une équipe</td>
+        <td>Toutes les pages sauf Administration</td>
+    </tr>
+    <tr>
+        <td><strong>Administrateur</strong></td>
+        <td>Bénévole gestionnaire du tournoi</td>
+        <td>Toutes les pages avec droits d'édition</td>
+    </tr>
+</table>
+
+<h3>2.1.2 Processus d'authentification</h3>
+
+<div class="info-box">
+    <strong>Méthode :</strong> JWT (JSON Web Token)<br>
+    <strong>Durée de validité du token :</strong> 24 heures<br>
+    <strong>Stockage :</strong> localStorage côté client
+</div>
+
+<p><strong>Flux d'authentification :</strong></p>
+<ol>
+    <li>L'utilisateur saisit son email et mot de passe</li>
+    <li>Le backend vérifie les credentials</li>
+    <li>Si valides, un JWT est généré contenant : user_id, email, role, exp</li>
+    <li>Le token est retourné au client et stocké</li>
+    <li>Chaque requête ultérieure inclut le token dans le header Authorization</li>
+</ol>
+
+<h3>2.1.3 Mécanisme anti-brute force</h3>
+
+<div class="danger-box">
+    <strong>OBLIGATOIRE :</strong> Implémentation d'une protection contre les attaques par force brute
+</div>
+
+<p><strong>Règles :</strong></p>
+<ul>
+    <li>Maximum 5 tentatives de connexion échouées</li>
+    <li>Blocage du compte pendant 30 minutes après 5 échecs</li>
+    <li>Le compteur se réinitialise après une connexion réussie</li>
+    <li>L'utilisateur doit recevoir un message clair indiquant le nombre de tentatives restantes</li>
+    <li>Après blocage, afficher le temps restant avant déblocage</li>
+</ul>
+
+<p><strong>Implémentation technique :</strong></p>
+<pre>
+Table: login_attempts
+- email (TEXT)
+- attempts_count (INTEGER)
+- last_attempt (DATETIME)
+- locked_until (DATETIME nullable)
+</pre>
+
+<h2>2.2 Page d'accueil</h2>
+
+<h3>2.2.1 Objectif</h3>
+<p>Page d'atterrissage simple et accueillante présentant l'application.</p>
+
+<h3>2.2.2 Contenu</h3>
+<ul>
+    <li>Une image ou bannière évoquant le padel corporatif</li>
+    <li>Un message de bienvenue expliquant brièvement l'application</li>
+    <li>Un bouton "Se connecter" bien visible</li>
+</ul>
+
+<h3>2.2.3 Comportement</h3>
+
+<table>
+    <tr>
+        <th>Rôle</th>
+        <th>Affichage</th>
+    </tr>
+    <tr>
+        <td>Visiteur</td>
+        <td>Message de bienvenue + Bouton "Se connecter"</td>
+    </tr>
+    <tr>
+        <td>Joueur / Admin</td>
+        <td>Message personnalisé "Bienvenue [Prénom]" + Accès au menu complet</td>
+    </tr>
+</table>
+
+<h2>2.3 Planning</h2>
+
+<h3>2.3.1 Objectif</h3>
+<p>Visualiser tous les événements de la saison sous forme de calendrier.</p>
+
+<h3>2.3.2 Vue calendrier</h3>
+
+<p><strong>Affichage :</strong></p>
+<ul>
+    <li>Vue mensuelle par défaut</li>
+    <li>Possibilité de naviguer entre les mois</li>
+    <li>Chaque jour contenant un événement est marqué visuellement</li>
+    <li>Clic sur un jour affiche les événements de cette date</li>
+</ul>
+
+<h3>2.3.3 Structure d'un événement</h3>
+
+<div class="info-box">
+<strong>Événement :</strong> Créneau de jeu contenant 1 à 3 matchs
+</div>
+
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Type</th>
+        <th>Format</th>
+        <th>Obligatoire</th>
+    </tr>
+    <tr>
+        <td>Date</td>
+        <td>DATE</td>
+        <td>YYYY-MM-DD</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Heure</td>
+        <td>TIME</td>
+        <td>HH:MM (24h)</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Matchs</td>
+        <td>Liste</td>
+        <td>1 à 3 matchs</td>
+        <td>Oui (min 1)</td>
+    </tr>
+</table>
+
+<h3>2.3.4 Structure d'un match</h3>
+
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Type</th>
+        <th>Format</th>
+        <th>Obligatoire</th>
+    </tr>
+    <tr>
+        <td>Numéro de piste</td>
+        <td>INTEGER</td>
+        <td>1-10</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Équipe 1</td>
+        <td>Référence</td>
+        <td>ID équipe</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Équipe 2</td>
+        <td>Référence</td>
+        <td>ID équipe</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Statut</td>
+        <td>ENUM</td>
+        <td>A_VENIR, TERMINE, ANNULE</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Score équipe 1</td>
+        <td>TEXT</td>
+        <td>Ex: "6-4, 6-3"</td>
+        <td>Non</td>
+    </tr>
+    <tr>
+        <td>Score équipe 2</td>
+        <td>TEXT</td>
+        <td>Ex: "4-6, 3-6"</td>
+        <td>Non</td>
+    </tr>
+</table>
+
+<h3>2.3.5 Droits par rôle</h3>
+
+<h4>Joueur</h4>
+<ul>
+    <li>Voir le calendrier complet</li>
+    <li>Cliquer sur un événement pour voir les détails (date, heure, matchs)</li>
+    <li>Voir uniquement les événements où ils sont impliqués (filtre automatique)</li>
+    <li>Option pour voir tous les événements (décocher le filtre)</li>
+</ul>
+
+<h4>Administrateur</h4>
+<ul>
+    <li>Toutes les actions du joueur</li>
+    <li>Ajouter un événement (formulaire avec date, heure, sélection des matchs)</li>
+    <li>Modifier un événement existant</li>
+    <li>Supprimer un événement</li>
+</ul>
+
+<div class="warning-box">
+<strong>Règle métier :</strong> Un événement ne peut être supprimé que s'il n'a pas encore eu lieu (statut A_VENIR)
+</div>
+
+<h3>2.3.6 Formulaire d'ajout d'événement (Admin)</h3>
+
+<p><strong>Champs :</strong></p>
+<ul>
+    <li>Date (obligatoire, datepicker, min: aujourd'hui)</li>
+    <li>Heure (obligatoire, format HH:MM)</li>
+    <li>Nombre de matchs (1, 2 ou 3)</li>
+    <li>Pour chaque match :
+        <ul>
+            <li>Numéro de piste (select 1-10)</li>
+            <li>Équipe 1 (select parmi les équipes)</li>
+            <li>Équipe 2 (select parmi les équipes)</li>
+        </ul>
+    </li>
+</ul>
+
+<p><strong>Validations :</strong></p>
+<ul>
+    <li>La date doit être >= date du jour</li>
+    <li>L'heure doit être au format HH:MM (00:00 à 23:59)</li>
+    <li>Deux matchs ne peuvent pas utiliser la même piste pour le même événement</li>
+    <li>Une équipe ne peut jouer qu'un seul match par événement</li>
+</ul>
+
+<h2>2.4 Matchs</h2>
+
+<h3>2.4.1 Objectif</h3>
+<p>Afficher la liste des matchs à venir dans les 30 prochains jours sous forme de liste.</p>
+
+<h3>2.4.2 Affichage par défaut</h3>
+
+<table>
+    <tr>
+        <th>Information</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Date et heure</td>
+        <td>Format : "Lundi 15 janvier 2025 à 19:30"</td>
+    </tr>
+    <tr>
+        <td>Piste</td>
+        <td>Numéro de piste</td>
+    </tr>
+    <tr>
+        <td>Équipes</td>
+        <td>Nom entreprise équipe 1 vs Nom entreprise équipe 2</td>
+    </tr>
+    <tr>
+        <td>Joueurs</td>
+        <td>Prénom Nom de chaque joueur des 2 équipes</td>
+    </tr>
+    <tr>
+        <td>Statut</td>
+        <td>Badge coloré : À venir (bleu), Annulé (rouge)</td>
+    </tr>
+</table>
+
+<h3>2.4.3 Filtre</h3>
+
+<h4>Pour les joueurs</h4>
+<ul>
+    <li><strong>Par défaut :</strong> Affiche uniquement les matchs de leur(s) équipe(s)</li>
+    <li><strong>Option :</strong> Case à cocher "Voir tous les matchs" pour désactiver le filtre</li>
+</ul>
+
+<h4>Pour les administrateurs</h4>
+<ul>
+    <li><strong>Par défaut :</strong> Affiche tous les matchs</li>
+    <li><strong>Options de filtre :</strong>
+        <ul>
+            <li>Par entreprise</li>
+            <li>Par poule</li>
+            <li>Par statut</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>2.4.4 Actions administrateur</h3>
+
+<h4>Ajouter un match</h4>
+<p>Formulaire avec les champs suivants :</p>
+<ul>
+    <li>Date (YYYY-MM-DD, >= aujourd'hui)</li>
+    <li>Heure (HH:MM)</li>
+    <li>Piste (1-10)</li>
+    <li>Équipe 1 (select)</li>
+    <li>Équipe 2 (select)</li>
+</ul>
+
+<div class="warning-box">
+<strong>Validation :</strong> Vérifier qu'aucun autre match n'utilise la même piste au même créneau (date + heure)
+</div>
+
+<h4>Modifier un match</h4>
+<ul>
+    <li>Modifier la date/heure (si statut = A_VENIR)</li>
+    <li>Changer la piste</li>
+    <li>Modifier le statut (A_VENIR → ANNULE)</li>
+    <li>Saisir les scores (si match terminé)</li>
+</ul>
+
+<h4>Supprimer un match</h4>
+<ul>
+    <li>Possible uniquement si statut = A_VENIR</li>
+    <li>Confirmation obligatoire</li>
+</ul>
+
+<h2>2.5 Résultats</h2>
+
+<h3>2.5.1 Objectif</h3>
+<p>Consulter les résultats des matchs terminés et le classement général.</p>
+
+<h3>2.5.2 Vue des résultats personnels (Joueur)</h3>
+
+<p><strong>Affichage :</strong></p>
+<ul>
+    <li>Liste chronologique (du plus récent au plus ancien)</li>
+    <li>Uniquement les matchs avec statut = TERMINE</li>
+    <li>Filtre : "Depuis le début de la saison" par défaut</li>
+</ul>
+
+<p><strong>Informations par match :</strong></p>
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Format</th>
+    </tr>
+    <tr>
+        <td>Date</td>
+        <td>DD/MM/YYYY</td>
+    </tr>
+    <tr>
+        <td>Adversaires</td>
+        <td>Prénom Nom (Entreprise)</td>
+    </tr>
+    <tr>
+        <td>Score</td>
+        <td>6-4, 6-3 (victoire en vert, défaite en rouge)</td>
+    </tr>
+    <tr>
+        <td>Piste</td>
+        <td>Numéro</td>
+    </tr>
+</table>
+
+<h3>2.5.3 Classement général des entreprises</h3>
+
+<div class="info-box">
+<strong>Système de points :</strong><br>
+- Victoire : 3 points<br>
+- Défaite : 0 point<br>
+- Match annulé : ne compte pas
+</div>
+
+<p><strong>Règles de classement :</strong></p>
+<ol>
+    <li>Total de points</li>
+    <li>En cas d'égalité : nombre de victoires</li>
+    <li>En cas d'égalité : différence de sets gagnés/perdus</li>
+    <li>En cas d'égalité : ordre alphabétique</li>
+</ol>
+
+<table>
+    <tr>
+        <th>Position</th>
+        <th>Entreprise</th>
+        <th>Matchs joués</th>
+        <th>Victoires</th>
+        <th>Défaites</th>
+        <th>Points</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Entreprise A</td>
+        <td>10</td>
+        <td>8</td>
+        <td>2</td>
+        <td>24</td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Entreprise B</td>
+        <td>10</td>
+        <td>6</td>
+        <td>4</td>
+        <td>18</td>
+    </tr>
+</table>
+
+<h3>2.5.4 Format des scores</h3>
+
+<div class="info-box">
+<strong>Format attendu :</strong> "X-Y, X-Y" ou "X-Y, X-Y, X-Y" pour un match en 3 sets<br>
+<strong>Exemple :</strong> "6-4, 3-6, 7-5"
+</div>
+
+<p><strong>Règles de validation :</strong></p>
+<ul>
+    <li>Chaque set doit être au format "X-Y" où X et Y sont des entiers</li>
+    <li>Le vainqueur d'un set doit avoir au moins 6 jeux</li>
+    <li>Si un set se termine 7-X, X doit être <= 5</li>
+    <li>Si un set se termine 7-6, c'est un tie-break</li>
+    <li>Un match se joue au meilleur de 3 sets (2 ou 3 sets maximum)</li>
+</ul>
+
+<h2>2.6 Administration</h2>
+
+<div class="danger-box">
+<strong>ACCÈS RÉSERVÉ :</strong> Cette page est accessible uniquement aux administrateurs. Redirection automatique vers l'accueil pour les autres rôles.
+</div>
+
+<h3>2.6.1 Gestion des joueurs</h3>
+
+<h4>Ajouter un joueur</h4>
+<p><strong>Formulaire :</strong></p>
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Type</th>
+        <th>Validation</th>
+        <th>Obligatoire</th>
+    </tr>
+    <tr>
+        <td>Nom</td>
+        <td>TEXT</td>
+        <td>2-50 caractères, lettres et espaces uniquement</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Prénom</td>
+        <td>TEXT</td>
+        <td>2-50 caractères, lettres et espaces uniquement</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Entreprise</td>
+        <td>TEXT</td>
+        <td>2-100 caractères</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>N° de licence</td>
+        <td>TEXT</td>
+        <td>Format : LXXXXXX (L suivi de 6 chiffres)</td>
+        <td>Oui</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>EMAIL</td>
+        <td>Format email valide, unique dans la base</td>
+        <td>Oui</td>
+    </tr>
+</table>
+
+<div class="warning-box">
+<strong>Règle métier :</strong> Si un des champs obligatoires est manquant ou invalide, la création est refusée avec un message d'erreur explicite.
+</div>
+
+<h4>Modifier un joueur</h4>
+<ul>
+    <li>Tous les champs sauf le numéro de licence et l'email</li>
+    <li>Validation identique à la création</li>
+</ul>
+
+<h4>Supprimer un joueur</h4>
+<ul>
+    <li>Possible uniquement si le joueur n'est dans aucune équipe active</li>
+    <li>Confirmation obligatoire avec message : "Attention, cette action est irréversible"</li>
+</ul>
+
+<h3>2.6.2 Gestion des équipes</h3>
+
+<h4>Structure d'une équipe</h4>
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Entreprise</td>
+        <td>TEXT</td>
+        <td>Nom de l'entreprise représentée</td>
+    </tr>
+    <tr>
+        <td>Joueur 1</td>
+        <td>Référence</td>
+        <td>ID du premier joueur</td>
+    </tr>
+    <tr>
+        <td>Joueur 2</td>
+        <td>Référence</td>
+        <td>ID du second joueur</td>
+    </tr>
+    <tr>
+        <td>Poule</td>
+        <td>Référence</td>
+        <td>ID de la poule (nullable)</td>
+    </tr>
+</table>
+
+<h4>Règles de validation</h4>
+<ul>
+    <li>Les deux joueurs doivent appartenir à la même entreprise</li>
+    <li>Un joueur ne peut être que dans une seule équipe par saison</li>
+    <li>Une équipe ne peut être dans qu'une seule poule</li>
+</ul>
+
+<h4>Actions</h4>
+<ul>
+    <li><strong>Créer :</strong> Sélectionner entreprise + 2 joueurs</li>
+    <li><strong>Modifier :</strong> Changer les joueurs (si aucun match joué)</li>
+    <li><strong>Supprimer :</strong> Possible uniquement si aucun match n'a été joué</li>
+</ul>
+
+<h3>2.6.3 Gestion des poules</h3>
+
+<h4>Structure d'une poule</h4>
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Type</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>Identifiant</td>
+        <td>TEXT</td>
+        <td>Ex: "Poule A", "Poule B"</td>
+    </tr>
+    <tr>
+        <td>Équipes</td>
+        <td>Liste</td>
+        <td>Exactement 6 équipes</td>
+    </tr>
+</table>
+
+<div class="danger-box">
+<strong>RÈGLE STRICTE :</strong> Une poule doit contenir exactement 6 équipes. La création/modification est impossible avec un nombre différent.
+</div>
+
+<h4>Actions</h4>
+<ul>
+    <li><strong>Créer :</strong> Nommer la poule + sélectionner 6 équipes</li>
+    <li><strong>Modifier :</strong> Changer les équipes (toutes les équipes doivent être sans matchs joués)</li>
+    <li><strong>Supprimer :</strong> Possible uniquement si aucun match n'a été joué dans cette poule</li>
+</ul>
+
+<h3>2.6.4 Gestion des comptes</h3>
+
+<h4>Créer un compte pour un joueur</h4>
+<p><strong>Prérequis :</strong> Le joueur doit déjà exister dans la base</p>
+
+<p><strong>Processus :</strong></p>
+<ol>
+    <li>Sélectionner un joueur existant sans compte</li>
+    <li>Le système génère automatiquement :
+        <ul>
+            <li>Email : celui du joueur</li>
+            <li>Mot de passe temporaire : généré aléatoirement</li>
+            <li>Rôle : JOUEUR par défaut</li>
+        </ul>
+    </li>
+    <li>Afficher le mot de passe temporaire (une seule fois)</li>
+    <li>L'utilisateur devra changer son mot de passe à la première connexion</li>
+</ol>
+
+<div class="warning-box">
+<strong>Sécurité :</strong> Le mot de passe temporaire doit contenir au minimum 12 caractères avec majuscules, minuscules, chiffres et caractères spéciaux.
+</div>
+
+<h4>Réinitialiser un mot de passe</h4>
+<ul>
+    <li>Génération d'un nouveau mot de passe temporaire</li>
+    <li>Affichage une seule fois à l'admin</li>
+    <li>Changement obligatoire à la prochaine connexion</li>
+</ul>
+
+<h2>2.7 Profil</h2>
+
+<h3>2.7.1 Objectif</h3>
+<p>Permettre à chaque utilisateur de consulter et modifier ses informations personnelles.</p>
+
+<h3>2.7.2 Informations affichées</h3>
+
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Modifiable</th>
+        <th>Supprimable</th>
+        <th>Format</th>
+    </tr>
+    <tr>
+        <td>Nom</td>
+        <td>Oui</td>
+        <td>Non</td>
+        <td>2-50 caractères</td>
+    </tr>
+    <tr>
+        <td>Prénom</td>
+        <td>Oui</td>
+        <td>Non</td>
+        <td>2-50 caractères</td>
+    </tr>
+    <tr>
+        <td>Photo de profil</td>
+        <td>Oui</td>
+        <td>Oui</td>
+        <td>JPG/PNG, max 2MB</td>
+    </tr>
+    <tr>
+        <td>Date de naissance</td>
+        <td>Oui</td>
+        <td>Oui</td>
+        <td>YYYY-MM-DD</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>Oui</td>
+        <td>Non</td>
+        <td>Format email valide</td>
+    </tr>
+    <tr>
+        <td>N° de licence</td>
+        <td>Non</td>
+        <td>Non</td>
+        <td>Lecture seule</td>
+    </tr>
+</table>
+
+<h3>2.7.3 Règles de validation</h3>
+
+<ul>
+    <li><strong>Nom/Prénom :</strong> Lettres, espaces, tirets et apostrophes uniquement</li>
+    <li><strong>Date de naissance :</strong> 
+        <ul>
+            <li>L'utilisateur doit avoir au moins 16 ans</li>
+            <li>Date ne peut pas être dans le futur</li>
+        </ul>
+    </li>
+    <li><strong>Email :</strong> 
+        <ul>
+            <li>Format valide (regex standard)</li>
+            <li>Unique dans la base de données</li>
+        </ul>
+    </li>
+    <li><strong>Photo :</strong>
+        <ul>
+            <li>Formats acceptés : .jpg, .jpeg, .png</li>
+            <li>Taille maximale : 2MB</li>
+            <li>Dimensions recommandées : 400x400px</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>2.7.4 Changement de mot de passe</h3>
+
+<p><strong>Formulaire :</strong></p>
+<ul>
+    <li>Mot de passe actuel (obligatoire)</li>
+    <li>Nouveau mot de passe (obligatoire)</li>
+    <li>Confirmation du nouveau mot de passe (obligatoire)</li>
+</ul>
+
+<p><strong>Règles de validation :</strong></p>
+<ul>
+    <li>Le mot de passe actuel doit être correct</li>
+    <li>Le nouveau mot de passe doit respecter la politique de sécurité (voir section 4.4)</li>
+    <li>Les deux nouveaux mots de passe doivent correspondre</li>
+    <li>Le nouveau mot de passe doit être différent de l'ancien</li>
+</ul>
+
+<h1>3. Spécifications Techniques</h1>
+
+<h2>3.1 Architecture système</h2>
+
+<h3>3.1.1 Architecture globale</h3>
+
+<pre>
+┌─────────────────────────────────────────────┐
+│           CLIENT (Browser)                   │
+│                                              │
+│  ┌────────────────────────────────────┐    │
+│  │         VueJS 3.x                   │    │
+│  │  - Vue Router                       │    │
+│  │  - Axios (HTTP client)              │    │
+│  │  - TailwindCSS                      │    │
+│  └────────────────────────────────────┘    │
+└──────────────────┬──────────────────────────┘
+                   │ HTTP/HTTPS
+                   │ REST API
+┌──────────────────▼──────────────────────────┐
+│           SERVER                             │
+│                                              │
+│  ┌────────────────────────────────────┐    │
+│  │       FastAPI (Python 3.11+)        │    │
+│  │  - JWT Authentication               │    │
+│  │  - Pydantic Validation              │    │
+│  │  - SQLAlchemy ORM                   │    │
+│  │  - Password Hashing (bcrypt)        │    │
+│  └────────────────┬───────────────────┘    │
+│                   │                          │
+│  ┌────────────────▼───────────────────┐    │
+│  │       SQLite Database               │    │
+│  │  - File: padel_corpo.db             │    │
+│  └────────────────────────────────────┘    │
+└─────────────────────────────────────────────┘
+</pre>
+
+<h3>3.1.2 Stack technologique imposée</h3>
+
+<table>
+    <tr>
+        <th>Composant</th>
+        <th>Technologie</th>
+        <th>Version minimale</th>
+    </tr>
+    <tr>
+        <td><strong>Frontend</strong></td>
+        <td>VueJS</td>
+        <td>3.3.x</td>
+    </tr>
+    <tr>
+        <td><strong>Routing</strong></td>
+        <td>Vue Router</td>
+        <td>4.x</td>
+    </tr>
+    <tr>
+        <td><strong>HTTP Client</strong></td>
+        <td>Axios</td>
+        <td>1.x</td>
+    </tr>
+    <tr>
+        <td><strong>CSS Framework</strong></td>
+        <td>TailwindCSS</td>
+        <td>3.x</td>
+    </tr>
+    <tr>
+        <td><strong>Backend</strong></td>
+        <td>FastAPI</td>
+        <td>0.104.x</td>
+    </tr>
+    <tr>
+        <td><strong>Python</strong></td>
+        <td>Python</td>
+        <td>3.11+</td>
+    </tr>
+    <tr>
+        <td><strong>ORM</strong></td>
+        <td>SQLAlchemy</td>
+        <td>2.x</td>
+    </tr>
+    <tr>
+        <td><strong>Database</strong></td>
+        <td>SQLite</td>
+        <td>3.x</td>
+    </tr>
+    <tr>
+        <td><strong>Tests Backend</strong></td>
+        <td>Pytest</td>
+        <td>7.x</td>
+    </tr>
+    <tr>
+        <td><strong>Tests E2E</strong></td>
+        <td>Cypress</td>
+        <td>13.x</td>
+    </tr>
+</table>
+
+<h2>3.2 Modèle de données</h2>
+
+<h3>3.2.1 Diagramme ERD</h3>
+
+<pre>
+┌──────────────────┐         ┌──────────────────┐
+│   users          │         │   players        │
+├──────────────────┤         ├──────────────────┤
+│ id (PK)          │────────▶│ id (PK)          │
+│ email (UNIQUE)   │         │ first_name       │
+│ password_hash    │         │ last_name        │
+│ role             │         │ company          │
+│ is_active        │         │ license_number   │
+│ created_at       │         │ birth_date       │
+└──────────────────┘         │ photo_url        │
+                              │ user_id (FK)     │
+                              └─────┬────────────┘
+                                    │
+                         ┌──────────┴──────────┐
+                         │                      │
+                         ▼                      ▼
+              ┌──────────────────┐   ┌──────────────────┐
+              │   teams          │   │   matches        │
+              ├──────────────────┤   ├──────────────────┤
+              │ id (PK)          │   │ id (PK)          │
+              │ company          │───│ team1_id (FK)    │
+              │ player1_id (FK)  │   │ team2_id (FK)    │
+              │ player2_id (FK)  │   │ event_id (FK)    │
+              │ pool_id (FK)     │   │ court_number     │
+              └──────┬───────────┘   │ status           │
+                     │                │ score_team1      │
+                     │                │ score_team2      │
+                     │                └──────────────────┘
+                     ▼
+              ┌──────────────────┐         ┌──────────────────┐
+              │   pools          │         │   events         │
+              ├──────────────────┤         ├──────────────────┤
+              │ id (PK)          │         │ id (PK)          │
+              │ name (UNIQUE)    │         │ event_date       │
+              │ created_at       │         │ event_time       │
+              └──────────────────┘         │ created_at       │
+                                            └──────────────────┘
+
+┌──────────────────────┐
+│   login_attempts     │
+├──────────────────────┤
+│ id (PK)              │
+│ email                │
+│ attempts_count       │
+│ last_attempt         │
+│ locked_until         │
+└──────────────────────┘
+</pre>
+
+<h3>3.2.2 Schéma SQL détaillé</h3>
+
+<pre>
+-- Table users
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('JOUEUR', 'ADMINISTRATEUR')),
+    is_active BOOLEAN DEFAULT TRUE,
+    must_change_password BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table players
+CREATE TABLE players (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    company TEXT NOT NULL,
+    license_number TEXT NOT NULL UNIQUE,
+    birth_date DATE,
+    photo_url TEXT,
+    user_id INTEGER UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+    CONSTRAINT chk_license_format CHECK(license_number GLOB 'L[0-9][0-9][0-9][0-9][0-9][0-9]')
+);
+
+-- Table pools
+CREATE TABLE pools (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table teams
+CREATE TABLE teams (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company TEXT NOT NULL,
+    player1_id INTEGER NOT NULL,
+    player2_id INTEGER NOT NULL,
+    pool_id INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (player1_id) REFERENCES players(id) ON DELETE CASCADE,
+    FOREIGN KEY (player2_id) REFERENCES players(id) ON DELETE CASCADE,
+    FOREIGN KEY (pool_id) REFERENCES pools(id) ON DELETE SET NULL,
+    CONSTRAINT chk_different_players CHECK(player1_id != player2_id)
+);
+
+-- Table events
+CREATE TABLE events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_date DATE NOT NULL,
+    event_time TIME NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table matches
+CREATE TABLE matches (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_id INTEGER NOT NULL,
+    team1_id INTEGER NOT NULL,
+    team2_id INTEGER NOT NULL,
+    court_number INTEGER NOT NULL CHECK(court_number BETWEEN 1 AND 10),
+    status TEXT NOT NULL DEFAULT 'A_VENIR' CHECK(status IN ('A_VENIR', 'TERMINE', 'ANNULE')),
+    score_team1 TEXT,
+    score_team2 TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
+    FOREIGN KEY (team1_id) REFERENCES teams(id) ON DELETE CASCADE,
+    FOREIGN KEY (team2_id) REFERENCES teams(id) ON DELETE CASCADE,
+    CONSTRAINT chk_different_teams CHECK(team1_id != team2_id)
+);
+
+-- Table login_attempts
+CREATE TABLE login_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL,
+    attempts_count INTEGER DEFAULT 0,
+    last_attempt TIMESTAMP,
+    locked_until TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Indexes pour performances
+CREATE INDEX idx_players_user_id ON players(user_id);
+CREATE INDEX idx_teams_players ON teams(player1_id, player2_id);
+CREATE INDEX idx_teams_pool ON teams(pool_id);
+CREATE INDEX idx_matches_event ON matches(event_id);
+CREATE INDEX idx_matches_teams ON matches(team1_id, team2_id);
+CREATE INDEX idx_matches_status ON matches(status);
+CREATE INDEX idx_events_date ON events(event_date);
+CREATE INDEX idx_login_attempts_email ON login_attempts(email);
+</pre>
+
+<h2>3.3 API REST</h2>
+
+<h3>3.3.1 Convention de nommage</h3>
+
+<ul>
+    <li><strong>Base URL :</strong> <code>http://localhost:8000/api/v1</code></li>
+    <li><strong>Format :</strong> JSON uniquement</li>
+    <li><strong>Authentification :</strong> Bearer Token (JWT) dans le header Authorization</li>
+</ul>
+
+<h3>3.3.2 Endpoints - Authentification</h3>
+
+<h4>POST /auth/login</h4>
+<p><strong>Description :</strong> Authentifier un utilisateur</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "email": "john.doe@example.com",
+  "password": "SecureP@ssw0rd"
+}
+</pre>
+
+<p><strong>Response Success (200) :</strong></p>
+<pre>
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer",
+  "user": {
+    "id": 1,
+    "email": "john.doe@example.com",
+    "role": "JOUEUR",
+    "must_change_password": false
+  }
+}
+</pre>
+
+<p><strong>Response Error (401) :</strong></p>
+<pre>
+{
+  "detail": "Email ou mot de passe incorrect",
+  "attempts_remaining": 3
+}
+</pre>
+
+<p><strong>Response Locked (403) :</strong></p>
+<pre>
+{
+  "detail": "Compte bloqué",
+  "locked_until": "2025-10-18T15:30:00",
+  "minutes_remaining": 28
+}
+</pre>
+
+<h4>POST /auth/change-password</h4>
+<p><strong>Description :</strong> Changer son mot de passe</p>
+<p><strong>Authentification :</strong> Requise</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "current_password": "OldP@ssw0rd",
+  "new_password": "NewSecureP@ssw0rd123!",
+  "confirm_password": "NewSecureP@ssw0rd123!"
+}
+</pre>
+
+<p><strong>Response Success (200) :</strong></p>
+<pre>
+{
+  "message": "Mot de passe modifié avec succès"
+}
+</pre>
+
+<h4>POST /auth/logout</h4>
+<p><strong>Description :</strong> Déconnecter l'utilisateur</p>
+<p><strong>Authentification :</strong> Requise</p>
+
+<h3>3.3.3 Endpoints - Joueurs</h3>
+
+<h4>GET /players</h4>
+<p><strong>Description :</strong> Liste tous les joueurs (Admin uniquement)</p>
+<p><strong>Authentification :</strong> Admin</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "players": [
+    {
+      "id": 1,
+      "first_name": "John",
+      "last_name": "Doe",
+      "company": "Tech Corp",
+      "license_number": "L123456",
+      "birth_date": "1990-05-15",
+      "photo_url": null,
+      "has_account": true
+    }
+  ],
+  "total": 1
+}
+</pre>
+
+<h4>GET /players/{id}</h4>
+<p><strong>Description :</strong> Détails d'un joueur</p>
+<p><strong>Authentification :</strong> Requise</p>
+
+<h4>POST /players</h4>
+<p><strong>Description :</strong> Créer un joueur (Admin uniquement)</p>
+<p><strong>Authentification :</strong> Admin</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "company": "Tech Corp",
+  "license_number": "L123456",
+  "email": "john.doe@example.com"
+}
+</pre>
+
+<p><strong>Validation :</strong></p>
+<ul>
+    <li><code>first_name</code>: 2-50 caractères, lettres et espaces</li>
+    <li><code>last_name</code>: 2-50 caractères, lettres et espaces</li>
+    <li><code>company</code>: 2-100 caractères</li>
+    <li><code>license_number</code>: Format LXXXXXX (unique)</li>
+    <li><code>email</code>: Format email valide (unique)</li>
+</ul>
+
+<h4>PUT /players/{id}</h4>
+<p><strong>Description :</strong> Modifier un joueur (Admin uniquement)</p>
+
+<h4>DELETE /players/{id}</h4>
+<p><strong>Description :</strong> Supprimer un joueur (Admin uniquement)</p>
+<p><strong>Condition :</strong> Le joueur ne doit appartenir à aucune équipe active</p>
+
+<h3>3.3.4 Endpoints - Équipes</h3>
+
+<h4>GET /teams</h4>
+<p><strong>Description :</strong> Liste toutes les équipes</p>
+<p><strong>Query Params :</strong></p>
+<ul>
+    <li><code>pool_id</code> (optional): Filtrer par poule</li>
+    <li><code>company</code> (optional): Filtrer par entreprise</li>
+</ul>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "teams": [
+    {
+      "id": 1,
+      "company": "Tech Corp",
+      "players": [
+        {
+          "id": 1,
+          "first_name": "John",
+          "last_name": "Doe"
+        },
+        {
+          "id": 2,
+          "first_name": "Jane",
+          "last_name": "Smith"
+        }
+      ],
+      "pool": {
+        "id": 1,
+        "name": "Poule A"
+      }
+    }
+  ],
+  "total": 1
+}
+</pre>
+
+<h4>POST /teams</h4>
+<p><strong>Description :</strong> Créer une équipe (Admin uniquement)</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "company": "Tech Corp",
+  "player1_id": 1,
+  "player2_id": 2,
+  "pool_id": 1
+}
+</pre>
+
+<p><strong>Validations :</strong></p>
+<ul>
+    <li>Les deux joueurs doivent appartenir à la même entreprise</li>
+    <li>Chaque joueur ne peut être que dans une équipe par saison</li>
+    <li><code>player1_id</code> ≠ <code>player2_id</code></li>
+</ul>
+
+<h4>PUT /teams/{id}</h4>
+<p><strong>Description :</strong> Modifier une équipe (Admin uniquement)</p>
+<p><strong>Condition :</strong> Aucun match joué</p>
+
+<h4>DELETE /teams/{id}</h4>
+<p><strong>Description :</strong> Supprimer une équipe (Admin uniquement)</p>
+<p><strong>Condition :</strong> Aucun match joué</p>
+
+<h3>3.3.5 Endpoints - Poules</h3>
+
+<h4>GET /pools</h4>
+<p><strong>Description :</strong> Liste toutes les poules</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "pools": [
+    {
+      "id": 1,
+      "name": "Poule A",
+      "teams_count": 6,
+      "teams": [...]
+    }
+  ]
+}
+</pre>
+
+<h4>POST /pools</h4>
+<p><strong>Description :</strong> Créer une poule (Admin uniquement)</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "name": "Poule A",
+  "team_ids": [1, 2, 3, 4, 5, 6]
+}
+</pre>
+
+<p><strong>Validation :</strong></p>
+<ul>
+    <li>Exactement 6 équipes</li>
+    <li>Nom unique</li>
+</ul>
+
+<h4>PUT /pools/{id}</h4>
+<p><strong>Description :</strong> Modifier une poule (Admin uniquement)</p>
+<p><strong>Condition :</strong> Aucun match joué dans la poule</p>
+
+<h4>DELETE /pools/{id}</h4>
+<p><strong>Description :</strong> Supprimer une poule (Admin uniquement)</p>
+<p><strong>Condition :</strong> Aucun match joué dans la poule</p>
+
+<h3>3.3.6 Endpoints - Événements</h3>
+
+<h4>GET /events</h4>
+<p><strong>Description :</strong> Liste tous les événements</p>
+<p><strong>Query Params :</strong></p>
+<ul>
+    <li><code>start_date</code> (optional): Date de début (YYYY-MM-DD)</li>
+    <li><code>end_date</code> (optional): Date de fin (YYYY-MM-DD)</li>
+    <li><code>month</code> (optional): Mois spécifique (YYYY-MM)</li>
+</ul>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "events": [
+    {
+      "id": 1,
+      "event_date": "2025-11-15",
+      "event_time": "19:30",
+      "matches": [
+        {
+          "id": 1,
+          "court_number": 1,
+          "team1": {...},
+          "team2": {...},
+          "status": "A_VENIR"
+        }
+      ]
+    }
+  ]
+}
+</pre>
+
+<h4>POST /events</h4>
+<p><strong>Description :</strong> Créer un événement (Admin uniquement)</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "event_date": "2025-11-15",
+  "event_time": "19:30",
+  "matches": [
+    {
+      "court_number": 1,
+      "team1_id": 1,
+      "team2_id": 2
+    },
+    {
+      "court_number": 2,
+      "team1_id": 3,
+      "team2_id": 4
+    }
+  ]
+}
+</pre>
+
+<p><strong>Validations :</strong></p>
+<ul>
+    <li><code>event_date</code> >= aujourd'hui</li>
+    <li><code>event_time</code> format HH:MM</li>
+    <li>1 à 3 matchs par événement</li>
+    <li>Pas de piste en double pour le même événement</li>
+    <li>Une équipe ne peut jouer qu'un match par événement</li>
+</ul>
+
+<h4>PUT /events/{id}</h4>
+<p><strong>Description :</strong> Modifier un événement (Admin uniquement)</p>
+
+<h4>DELETE /events/{id}</h4>
+<p><strong>Description :</strong> Supprimer un événement (Admin uniquement)</p>
+<p><strong>Condition :</strong> Tous les matchs doivent avoir le statut A_VENIR</p>
+
+<h3>3.3.7 Endpoints - Matchs</h3>
+
+<h4>GET /matches</h4>
+<p><strong>Description :</strong> Liste des matchs</p>
+<p><strong>Query Params :</strong></p>
+<ul>
+    <li><code>upcoming</code>: true pour les 30 prochains jours</li>
+    <li><code>team_id</code>: Filtrer par équipe</li>
+    <li><code>status</code>: Filtrer par statut</li>
+    <li><code>my_matches</code>: true pour les matchs de l'utilisateur connecté</li>
+</ul>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "matches": [
+    {
+      "id": 1,
+      "event": {
+        "date": "2025-11-15",
+        "time": "19:30"
+      },
+      "court_number": 1,
+      "team1": {
+        "id": 1,
+        "company": "Tech Corp",
+        "players": [...]
+      },
+      "team2": {
+        "id": 2,
+        "company": "Innov Ltd",
+        "players": [...]
+      },
+      "status": "A_VENIR",
+      "score_team1": null,
+      "score_team2": null
+    }
+  ],
+  "total": 1
+}
+</pre>
+
+<h4>POST /matches</h4>
+<p><strong>Description :</strong> Créer un match (Admin uniquement)</p>
+
+<h4>PUT /matches/{id}</h4>
+<p><strong>Description :</strong> Modifier un match (Admin uniquement)</p>
+
+<p><strong>Request Body (exemple - mise à jour du score) :</strong></p>
+<pre>
+{
+  "status": "TERMINE",
+  "score_team1": "6-4, 6-3",
+  "score_team2": "4-6, 3-6"
+}
+</pre>
+
+<p><strong>Validation du score :</strong></p>
+<ul>
+    <li>Format : "X-Y, X-Y" ou "X-Y, X-Y, X-Y"</li>
+    <li>Chaque set : vainqueur >= 6 jeux</li>
+    <li>Si 7-X : X <= 5</li>
+    <li>7-6 autorisé (tie-break)</li>
+</ul>
+
+<h4>DELETE /matches/{id}</h4>
+<p><strong>Description :</strong> Supprimer un match (Admin uniquement)</p>
+<p><strong>Condition :</strong> Statut = A_VENIR</p>
+
+<h3>3.3.8 Endpoints - Résultats</h3>
+
+<h4>GET /results/my-results</h4>
+<p><strong>Description :</strong> Résultats de l'utilisateur connecté</p>
+<p><strong>Authentification :</strong> Joueur</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "results": [
+    {
+      "match_id": 1,
+      "date": "2025-10-15",
+      "opponents": {
+        "company": "Innov Ltd",
+        "players": ["Alice Martin", "Bob Dupont"]
+      },
+      "score": "6-4, 6-3",
+      "result": "VICTOIRE",
+      "court_number": 1
+    }
+  ],
+  "statistics": {
+    "total_matches": 10,
+    "wins": 7,
+    "losses": 3,
+    "win_rate": 70.0
+  }
+}
+</pre>
+
+<h4>GET /results/rankings</h4>
+<p><strong>Description :</strong> Classement général des entreprises</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "rankings": [
+    {
+      "position": 1,
+      "company": "Tech Corp",
+      "matches_played": 10,
+      "wins": 8,
+      "losses": 2,
+      "points": 24,
+      "sets_won": 18,
+      "sets_lost": 6
+    }
+  ]
+}
+</pre>
+
+<h3>3.3.9 Endpoints - Profil</h3>
+
+<h4>GET /profile/me</h4>
+<p><strong>Description :</strong> Profil de l'utilisateur connecté</p>
+<p><strong>Authentification :</strong> Requise</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "user": {
+    "id": 1,
+    "email": "john.doe@example.com",
+    "role": "JOUEUR"
+  },
+  "player": {
+    "id": 1,
+    "first_name": "John",
+    "last_name": "Doe",
+    "company": "Tech Corp",
+    "license_number": "L123456",
+    "birth_date": "1990-05-15",
+    "photo_url": "/uploads/profile_1.jpg"
+  }
+}
+</pre>
+
+<h4>PUT /profile/me</h4>
+<p><strong>Description :</strong> Modifier son profil</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "birth_date": "1990-05-15",
+  "email": "john.doe@newemail.com"
+}
+</pre>
+
+<h4>POST /profile/me/photo</h4>
+<p><strong>Description :</strong> Upload photo de profil</p>
+<p><strong>Content-Type :</strong> multipart/form-data</p>
+<p><strong>Max size :</strong> 2MB</p>
+<p><strong>Formats :</strong> .jpg, .jpeg, .png</p>
+
+<h4>DELETE /profile/me/photo</h4>
+<p><strong>Description :</strong> Supprimer la photo de profil</p>
+
+<h3>3.3.10 Endpoints - Administration</h3>
+
+<h4>POST /admin/accounts/create</h4>
+<p><strong>Description :</strong> Créer un compte pour un joueur</p>
+<p><strong>Authentification :</strong> Admin</p>
+
+<p><strong>Request Body :</strong></p>
+<pre>
+{
+  "player_id": 1,
+  "role": "JOUEUR"
+}
+</pre>
+
+<p><strong>Response (201) :</strong></p>
+<pre>
+{
+  "message": "Compte créé avec succès",
+  "email": "john.doe@example.com",
+  "temporary_password": "T3mp@ryP@ss2025!Xy",
+  "warning": "Ce mot de passe ne sera affiché qu'une seule fois"
+}
+</pre>
+
+<h4>POST /admin/accounts/{user_id}/reset-password</h4>
+<p><strong>Description :</strong> Réinitialiser le mot de passe d'un utilisateur</p>
+<p><strong>Authentification :</strong> Admin</p>
+
+<p><strong>Response (200) :</strong></p>
+<pre>
+{
+  "message": "Mot de passe réinitialisé",
+  "temporary_password": "N3wT3mp@ryP@ss!",
+  "warning": "Ce mot de passe ne sera affiché qu'une seule fois"
+}
+</pre>
+
+<h2>3.4 Formats et Contraintes</h2>
+
+<h3>3.4.1 Formats de dates et heures</h3>
+
+<table>
+    <tr>
+        <th>Type</th>
+        <th>Format</th>
+        <th>Exemple</th>
+        <th>Regex</th>
+    </tr>
+    <tr>
+        <td>Date</td>
+        <td>YYYY-MM-DD</td>
+        <td>2025-11-15</td>
+        <td>^\d{4}-\d{2}-\d{2}$</td>
+    </tr>
+    <tr>
+        <td>Heure</td>
+        <td>HH:MM</td>
+        <td>19:30</td>
+        <td>^([01]\d|2[0-3]):([0-5]\d)$</td>
+    </tr>
+    <tr>
+        <td>Timestamp</td>
+        <td>ISO 8601</td>
+        <td>2025-11-15T19:30:00Z</td>
+        <td>-</td>
+    </tr>
+</table>
+
+<h3>3.4.2 Formats de validation</h3>
+
+<table>
+    <tr>
+        <th>Champ</th>
+        <th>Regex / Règle</th>
+        <th>Message d'erreur</th>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$</td>
+        <td>"Format d'email invalide"</td>
+    </tr>
+    <tr>
+        <td>Licence</td>
+        <td>^L\d{6}$</td>
+        <td>"Le numéro de licence doit être au format LXXXXXX"</td>
+    </tr>
+    <tr>
+        <td>Nom/Prénom</td>
+        <td>^[a-zA-ZÀ-ÿ\s'-]{2,50}$</td>
+        <td>"2 à 50 caractères, lettres uniquement"</td>
+    </tr>
+    <tr>
+        <td>Score</td>
+        <td>^(\d+-\d+)(,\s*\d+-\d+){1,2}$</td>
+        <td>"Format de score invalide (ex: 6-4, 6-3)"</td>
+    </tr>
+    <tr>
+        <td>Court</td>
+        <td>1 <= n <= 10</td>
+        <td>"Le numéro de piste doit être entre 1 et 10"</td>
+    </tr>
+</table>
+
+<h3>3.4.3 Codes de statut HTTP</h3>
+
+<table>
+    <tr>
+        <th>Code</th>
+        <th>Signification</th>
+        <th>Utilisation</th>
+    </tr>
+    <tr>
+        <td>200</td>
+        <td>OK</td>
+        <td>Requête réussie (GET, PUT)</td>
+    </tr>
+    <tr>
+        <td>201</td>
+        <td>Created</td>
+        <td>Ressource créée (POST)</td>
+    </tr>
+    <tr>
+        <td>204</td>
+        <td>No Content</td>
+        <td>Suppression réussie (DELETE)</td>
+    </tr>
+    <tr>
+        <td>400</td>
+        <td>Bad Request</td>
+        <td>Données invalides</td>
+    </tr>
+    <tr>
+        <td>401</td>
+        <td>Unauthorized</td>
+        <td>Non authentifié</td>
+    </tr>
+    <tr>
+        <td>403</td>
+        <td>Forbidden</td>
+        <td>Accès interdit (rôle insuffisant ou compte bloqué)</td>
+    </tr>
+    <tr>
+        <td>404</td>
+        <td>Not Found</td>
+        <td>Ressource inexistante</td>
+    </tr>
+    <tr>
+        <td>409</td>
+        <td>Conflict</td>
+        <td>Conflit (email/licence déjà utilisé)</td>
+    </tr>
+    <tr>
+        <td>422</td>
+        <td>Unprocessable Entity</td>
+        <td>Validation Pydantic échouée</td>
+    </tr>
+    <tr>
+        <td>500</td>
+        <td>Internal Server Error</td>
+        <td>Erreur serveur</td>
+    </tr>
+</table>
+
+<h1>4. Exigences de Sécurité</h1>
+
+<div class="danger-box">
+<strong>PRIORITÉ MAXIMALE :</strong> La sécurité est un critère d'évaluation majeur de ce projet. Toutes les exigences de cette section sont obligatoires.
+</div>
+
+<h2>4.1 Authentification et Autorisation</h2>
+
+<h3>4.1.1 JWT (JSON Web Tokens)</h3>
+
+<p><strong>Configuration obligatoire :</strong></p>
+<ul>
+    <li><strong>Algorithme :</strong> HS256</li>
+    <li><strong>Secret :</strong> Généré aléatoirement, stocké en variable d'environnement</li>
+    <li><strong>Durée de validité :</strong> 24 heures</li>
+    <li><strong>Payload minimum :</strong>
+        <ul>
+            <li><code>sub</code>: user_id</li>
+            <li><code>email</code>: email de l'utilisateur</li>
+            <li><code>role</code>: rôle de l'utilisateur</li>
+            <li><code>exp</code>: timestamp d'expiration</li>
+        </ul>
+    </li>
+</ul>
+
+<p><strong>Implémentation :</strong></p>
+<pre>
+# Exemple Python avec PyJWT
+import jwt
+from datetime import datetime, timedelta
+
+def create_access_token(user_id: int, email: str, role: str) -> str:
+    payload = {
+        "sub": user_id,
+        "email": email,
+        "role": role,
+        "exp": datetime.utcnow() + timedelta(hours=24)
+    }
+    return jwt.encode(payload, SECRET_KEY, algorithm="HS256")
+</pre>
+
+<h3>4.1.2 Protection des routes</h3>
+
+<p><strong>Middleware d'authentification :</strong></p>
+<ul>
+    <li>Vérifier la présence du token dans le header <code>Authorization: Bearer {token}</code></li>
+    <li>Valider le token (signature, expiration)</li>
+    <li>Extraire les informations utilisateur</li>
+    <li>Retourner 401 si token invalide ou absent</li>
+</ul>
+
+<p><strong>Middleware d'autorisation :</strong></p>
+<ul>
+    <li>Vérifier que le rôle de l'utilisateur correspond aux permissions requises</li>
+    <li>Retourner 403 si permissions insuffisantes</li>
+</ul>
+
+<table>
+    <tr>
+        <th>Route</th>
+        <th>Authentification</th>
+        <th>Rôle requis</th>
+    </tr>
+    <tr>
+        <td>/api/v1/auth/login</td>
+        <td>Non</td>
+        <td>-</td>
+    </tr>
+    <tr>
+        <td>/api/v1/profile/*</td>
+        <td>Oui</td>
+        <td>Tous</td>
+    </tr>
+    <tr>
+        <td>/api/v1/players (GET)</td>
+        <td>Oui</td>
+        <td>Admin</td>
+    </tr>
+    <tr>
+        <td>/api/v1/admin/*</td>
+        <td>Oui</td>
+        <td>Admin</td>
+    </tr>
+    <tr>
+        <td>/api/v1/matches (POST/PUT/DELETE)</td>
+        <td>Oui</td>
+        <td>Admin</td>
+    </tr>
+</table>
+
+<h2>4.2 Protection contre les attaques</h2>
+
+<h3>4.2.1 Injection SQL</h3>
+
+<div class="danger-box">
+<strong>OBLIGATOIRE :</strong> Utilisation exclusive de l'ORM SQLAlchemy. Aucune requête SQL brute n'est autorisée.
+</div>
+
+<p><strong>Exemple correct :</strong></p>
+<pre>
+# ✅ CORRECT - Utilisation de l'ORM
+user = db.query(User).filter(User.email == email).first()
+
+# ❌ INTERDIT - Requête SQL brute
+user = db.execute(f"SELECT * FROM users WHERE email = '{email}'")
+</pre>
+
+<h3>4.2.2 XSS (Cross-Site Scripting)</h3>
+
+<p><strong>Protection côté backend :</strong></p>
+<ul>
+    <li>Sanitization de toutes les entrées textuelles</li>
+    <li>Échappement des caractères spéciaux HTML</li>
+    <li>Headers de sécurité :
+        <ul>
+            <li><code>X-Content-Type-Options: nosniff</code></li>
+            <li><code>X-Frame-Options: DENY</code></li>
+            <li><code>Content-Security-Policy</code></li>
+        </ul>
+    </li>
+</ul>
+
+<p><strong>Protection côté frontend :</strong></p>
+<ul>
+    <li>Utilisation de <code>v-text</code> au lieu de <code>v-html</code> dans VueJS</li>
+    <li>Validation des données avant affichage</li>
+    <li>Pas d'<code>eval()</code> ou d'exécution de code dynamique</li>
+</ul>
+
+<p><strong>Exemple de sanitization :</strong></p>
+<pre>
+import bleach
+
+def sanitize_input(text: str) -> str:
+    # Supprime tous les tags HTML
+    return bleach.clean(text, tags=[], strip=True)
+</pre>
+
+<h3>4.2.3 CSRF (Cross-Site Request Forgery)</h3>
+
+<p><strong>Protection :</strong></p>
+<ul>
+    <li>Utilisation de tokens JWT (inclus dans les headers, pas dans les cookies)</li>
+    <li>Vérification de l'origin des requêtes</li>
+    <li>Header <code>SameSite=Strict</code> si utilisation de cookies</li>
+</ul>
+
+<h3>4.2.4 Brute Force (Anti-bot)</h3>
+
+<div class="success-box">
+<strong>IMPLÉMENTATION REQUISE :</strong> Mécanisme de blocage après 5 tentatives échouées
+</div>
+
+<p><strong>Algorithme :</strong></p>
+<pre>
+    CREATE TABLE login_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL,
+    attempts_count INTEGER DEFAULT 0,
+    last_attempt TIMESTAMP,
+    locked_until TIMESTAMP NULL
+);
+1. Tentative de connexion reçue
+2. Vérifier dans login_attempts si l'email est bloqué
+   - Si locked_until > maintenant : retourner 403 avec temps restant
+3. Vérifier les credentials
+   - Si invalides :
+     * Incrémenter attempts_count
+     * Si attempts_count >= 5 :
+       - Définir locked_until = maintenant + 30 minutes
+     * Retourner 401 avec tentatives restantes
+   - Si valides :
+     * Réinitialiser attempts_count à 0
+     * Retourner le token
+</pre>
+<tr>
+    <td>Protection SQL Injection</td>
+    <td>0.5</td>
+    <td>Utilisation ORM uniquement</td>
+</tr>
+<tr>
+    <td>Headers de sécurité</td>
+    <td>0.5</td>
+    <td>X-Content-Type-Options, etc.</td>
+</tr>
+<tr>
+    <td colspan="3" style="background-color: #1e40af; color: white; font-weight: bold;">TESTS (4 points)</td>
+</tr>
+<tr>
+    <td>Tests unitaires backend</td>
+    <td>2</td>
+    <td>Couverture >= 70%, scénarios complets</td>
+</tr>
+<tr>
+    <td>Tests E2E Cypress</td>
+    <td>2</td>
+    <td>Parcours visiteur, joueur, admin</td>
+</tr>
+<tr>
+    <td colspan="3" style="background-color: #1e40af; color: white; font-weight: bold;">QUALITÉ DU CODE (2 points)</td>
+</tr>
+<tr>
+    <td>Organisation et structure</td>
+    <td>0.5</td>
+    <td>Séparation des responsabilités</td>
+</tr>
+<tr>
+    <td>Respect des conventions</td>
+    <td>0.5</td>
+    <td>PEP8 (Python), style VueJS</td>
+</tr>
+<tr>
+    <td>Gestion des erreurs</td>
+    <td>0.5</td>
+    <td>Messages clairs, logging</td>
+</tr>
+<tr>
+    <td>Documentation (README)</td>
+    <td>0.5</td>
+    <td>Installation, configuration, utilisation</td>
+</tr>
+<tr>
+    <td colspan="3" style="background-color: #1e40af; color: white; font-weight: bold;">RAPPORT (1 point)</td>
+</tr>
+<tr>
+    <td>Qualité du rapport</td>
+    <td>1</td>
+    <td>Clarté, structure, screenshots</td>
+</tr>
+<tr>
+    <td colspan="3" style="background-color: #10b981; color: white; font-weight: bold;">BONUS (max +2 points)</td>
+</tr>
+<tr>
+    <td>Tests OWASP</td>
+    <td>+1</td>
+    <td>Tests de sécurité avancés</td>
+</tr>
+<tr>
+    <td>Fonctionnalités supplémentaires</td>
+    <td>+0.5</td>
+    <td>Export PDF, statistiques avancées</td>
+</tr>
+<tr>
+    <td>Interface exceptionnelle</td>
+    <td>+0.5</td>
+    <td>UX/UI très soignée</td>
+</tr>
+</table>
+</pre>
+<h1>5. Spécifications des Tests</h1>
+
+<h2>5.1 Tests Unitaires (Backend Python)</h2>
+
+<h3>5.1.1 Framework et organisation</h3>
+
+<p><strong>Framework :</strong> Pytest</p>
+<p><strong>Structure :</strong></p>
+<pre>
+tests/
+├── conftest.py              # Fixtures globales
+├── test_auth.py             # Tests authentification
+├── test_players.py          # Tests joueurs
+├── test_teams.py            # Tests équipes
+├── test_matches.py          # Tests matchs
+├── test_events.py           # Tests événements
+├── test_security.py         # Tests sécurité
+└── test_validation.py       # Tests validation
+</pre>
+
+<h3>5.1.2 Couverture minimale requise</h3>
+
+<div class="warning-box">
+<strong>OBJECTIF :</strong> Couverture minimale de 70% du code backend
+</div>
+
+<p><strong>Commande pour mesurer la couverture :</strong></p>
+<pre>
+pytest --cov=app --cov-report=html --cov-report=term
+</pre>
+
+<h3>5.1.3 Exemple de test</h3>
+
+<pre>
+# tests/test_auth.py
+import pytest
+from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
+
+def test_login_success(test_db, test_user):
+    """Test connexion avec credentials valides"""
+    response = client.post("/api/v1/auth/login", json={
+        "email": "test@example.com",
+        "password": "ValidP@ssw0rd123"
+    })
+    
+    assert response.status_code == 200
+    data = response.json()
+    assert "access_token" in data
+    assert data["user"]["email"] == "test@example.com"
+    assert data["user"]["role"] == "JOUEUR"
+
+def test_login_invalid_password(test_db, test_user):
+    """Test connexion avec mot de passe invalide"""
+    response = client.post("/api/v1/auth/login", json={
+        "email": "test@example.com",
+        "password": "WrongPassword"
+    })
+    
+    assert response.status_code == 401
+    data = response.json()
+    assert "attempts_remaining" in data
+
+def test_brute_force_protection(test_db, test_user):
+    """Test blocage après 5 tentatives échouées"""
+    # Faire 5 tentatives échouées
+    for i in range(5):
+        response = client.post("/api/v1/auth/login", json={
+            "email": "test@example.com",
+            "password": "WrongPassword"
+        })
+        assert response.status_code == 401
+    
+    # La 6ème tentative doit être bloquée
+    response = client.post("/api/v1/auth/login", json={
+        "email": "test@example.com",
+        "password": "ValidP@ssw0rd123"
+    })
+    
+    assert response.status_code == 403
+    data = response.json()
+    assert "locked_until" in data
+    assert "minutes_remaining" in data
+</pre>
+
+<h2>5.2 Tests End-to-End (Cypress ou autre)</h2>
+
+<h3>5.2.1 Exemple Configuration Cypress</h3>
+
+<p><strong>Installation :</strong></p>
+<pre>
+npm install --save-dev cypress
+</pre>
+
+<p><strong>Structure :</strong></p>
+<pre>
+cypress/
+├── e2e/
+│   ├── auth.cy.js           # Tests authentification
+│   ├── player.cy.js         # Tests joueur
+│   ├── admin.cy.js          # Tests admin
+│   └── navigation.cy.js     # Tests navigation
+├── fixtures/
+│   └── users.json           # Données de test
+└── support/
+    └── commands.js          # Commandes custom
+</pre>
+
+<h3>5.2.2 Exemple de test Cypress</h3>
+
+<pre>
+// cypress/e2e/auth.cy.js
+
+describe('Authentification', () => {
+  beforeEach(() => {
+    cy.visit('http://localhost:5173')
+  })
+
+  it('Affiche la page de login', () => {
+    cy.contains('Se connecter').should('be.visible')
+    cy.get('input[type="email"]').should('be.visible')
+    cy.get('input[type="password"]').should('be.visible')
+  })
+
+  it('Connexion avec credentials valides', () => {
+    cy.get('input[type="email"]').type('joueur@example.com')
+    cy.get('input[type="password"]').type('ValidP@ssw0rd123')
+    cy.get('button[type="submit"]').click()
+    
+    // Vérifier la redirection
+    cy.url().should('include', '/dashboard')
+    cy.contains('Bienvenue').should('be.visible')
+  })
+
+  it('Connexion échoue avec mauvais mot de passe', () => {
+    cy.get('input[type="email"]').type('joueur@example.com')
+    cy.get('input[type="password"]').type('WrongPassword')
+    cy.get('button[type="submit"]').click()
+    
+    // Vérifier le message d'erreur
+    cy.contains('Email ou mot de passe incorrect').should('be.visible')
+    cy.contains('tentatives restantes').should('be.visible')
+  })
+
+  it('Bloque le compte après 5 tentatives échouées', () => {
+    // Faire 5 tentatives
+    for (let i = 0; i < 5; i++) {
+      cy.get('input[type="email"]').clear().type('joueur@example.com')
+      cy.get('input[type="password"]').clear().type('WrongPassword')
+      cy.get('button[type="submit"]').click()
+      cy.wait(500)
+    }
+    
+    // Vérifier le blocage
+    cy.contains('Compte bloqué').should('be.visible')
+    cy.contains('minutes').should('be.visible')
+  })
+})
+</pre>
+
+<h2>5.3 Tests de Sécurité OWASP (Bonus)</h2>
+
+<div class="success-box">
+<strong>BONUS :</strong> Ces tests ne sont pas obligatoires mais rapportent des points supplémentaires
+</div>
+
+<h3>5.3.1 OWASP Top 10</h3>
+
+<p><strong>Tests recommandés :</strong></p>
+
+<table>
+    <tr>
+        <th>Vulnérabilité</th>
+        <th>Test</th>
+        <th>Outil</th>
+    </tr>
+    <tr>
+        <td>Injection SQL</td>
+        <td>Tentatives d'injection dans les formulaires</td>
+        <td>sqlmap, manuel</td>
+    </tr>
+    <tr>
+        <td>Authentification cassée</td>
+        <td>Brute force, session hijacking</td>
+        <td>Burp Suite</td>
+    </tr>
+    <tr>
+        <td>XSS</td>
+        <td>Injection de scripts dans les champs texte</td>
+        <td>XSStrike</td>
+    </tr>
+    <tr>
+        <td>Exposition de données</td>
+        <td>Vérifier les réponses API</td>
+        <td>Manuel</td>
+    </tr>
+    <tr>
+        <td>Contrôle d'accès</td>
+        <td>Accès aux ressources sans autorisation</td>
+        <td>Manuel</td>
+    </tr>
+</table>
+
+<h3>5.3.2 Checklist de sécurité</h3>
+
+<pre>
+□ Les mots de passe sont-ils hashés avec bcrypt?
+□ Les tokens JWT expirent-ils correctement?
+□ Les entrées utilisateur sont-elles sanitizées?
+□ Le mécanisme anti-brute force fonctionne-t-il?
+□ Les rôles sont-ils correctement vérifiés?
+□ Les messages d'erreur ne divulguent-ils pas d'informations sensibles?
+□ Les fichiers uploadés sont-ils validés?
+□ Les headers de sécurité sont-ils présents?
+□ HTTPS est-il forcé en production?
+□ Les secrets sont-ils dans des variables d'environnement?
+</pre>
+
+<h1>6. Livrables et Évaluation</h1>
+
+<h2>6.1 Livrables attendus</h2>
+
+<h3>6.1.1 Code source</h3>
+
+<div class="info-box">
+<strong>Format :</strong> Archive ZIP ou repository Git<br>
+<strong>Date limite :</strong> 31/12/2025
+</div>
+
+<p><strong>Contenu obligatoire :</strong></p>
+<ul>
+    <li>Code source complet (backend + frontend)</li>
+    <li>Fichier README.md détaillé</li>
+    <li>Requirements.txt (Python) et package.json (Node)</li>
+    <li>Base de données SQLite</li>
+    <li>Tests unitaires et E2E (code applicatif + cahier de recette détaillé) </li>
+    <li>Rapports d'anomalie (rapport de bug)</li>
+</ul>
+
+<h3>6.1.2 Rapport</h3>
+
+<p><strong>Format :</strong> </p>
+
+<p><strong>Structure du rapport :</strong></p>
+<ol>
+    <li><strong>Introduction</strong> 
+        <ul>
+            <li>Présentation du projet</li>
+            <li>Objectifs</li>
+        </ul>
+    </li>
+    <li><strong>Architecture</strong>
+        <ul>
+            <li>Schéma d'architecture</li>
+            <li>Choix technologiques</li>
+            <li>Modèle de données</li>
+        </ul>
+    </li>
+    <li><strong>Fonctionnalités implémentées</strong>
+        <ul>
+            <li>Description détaillée</li>
+            <li>Screenshots</li>
+        </ul>
+    </li>
+    <li><strong>Sécurité</strong>
+        <ul>
+            <li>Mesures implémentées</li>
+            <li>Tests de sécurité</li>
+            <li>Vulnérabilités identifiées et corrigées</li>
+        </ul>
+    </li>
+    <li><strong>Tests</strong>
+        <ul>
+            <li>Stratégie de test</li>
+            <li>Couverture</li>
+            <li>Résultats</li>
+        </ul>
+    </li>
+    <li><strong>Difficultés rencontrées</strong></li>
+    <li><strong>Améliorations possibles</strong></li>
+    <li><strong>Conclusion</strong></li>
+</ol>
+<h1>7. Annexes</h1>
+
+<h2>7.1 Kit de démarrage</h2>
+
+<p>Un kit de démarrage est fourni avec ce cahier des charges. Il contient :</p>
+
+<ul>
+<li>Structure backend FastAPI avec authentification JWT fonctionnelle</li>
+<li>Structure frontend VueJS avec routing configuré</li>
+<li>Base de données SQLite initialisée</li>
+<li>Page d'accueil et page de login</li>
+<li>README complet pour le lancement</li>
+</ul>
+
+<div class="info-box">
+<strong>Important :</strong> Le kit de démarrage fournit uniquement la base. Toutes les autres fonctionnalités doivent être développées par vous.
+</div>
+
+<h2>7.2 Commandes utiles</h2>
+
+<h3>7.2.1 Backend</h3>
+
+<pre>
+# Installation
+cd backend
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
+pip install -r requirements.txt
+
+# Lancement
+uvicorn app.main:app --reload --port 8000
+
+# Tests
+pytest
+pytest --cov=app --cov-report=html
+
+# Migrations (si Alembic utilisé)
+alembic revision --autogenerate -m "description"
+alembic upgrade head
+</pre>
+
+<h3>7.2.2 Frontend</h3>
+
+<pre>
+# Installation
+cd frontend
+npm install
+
+# Lancement dev
+npm run dev
+
+# Build production
+npm run build
+
+# Tests E2E
+npx cypress open
+npx cypress run
+</pre>
+
+<h2>7.3 Variables d'environnement</h2>
+
+<p><strong>Fichier backend/.env :</strong></p>
+<pre>
+# Database
+DATABASE_URL=sqlite:///./padel_corpo.db
+
+# Security
+SECRET_KEY=your-secret-key-here-change-in-production
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+# CORS
+ALLOWED_ORIGINS=http://localhost:5173
+
+# Upload
+UPLOAD_DIR=./uploads
+MAX_UPLOAD_SIZE=2097152
+</pre>
+
+<p><strong>Fichier frontend/.env :</strong></p>
+<pre>
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+</pre>
+
+<h2>7.4 Ressources recommandées</h2>
+
+<h3>7.4.1 Documentation officielle</h3>
+
+<ul>
+<li><strong>FastAPI :</strong> https://fastapi.tiangolo.com/</li>
+<li><strong>VueJS 3 :</strong> https://vuejs.org/</li>
+<li><strong>SQLAlchemy :</strong> https://docs.sqlalchemy.org/</li>
+<li><strong>Pytest :</strong> https://docs.pytest.org/</li>
+<li><strong>Cypress :</strong> https://docs.cypress.io/</li>
+<li><strong>OWASP Top 10 :</strong> https://owasp.org/www-project-top-ten/</li>
+</ul>
+
+<h3>7.4.2 Tutoriels utiles</h3>
+
+<ul>
+<li>JWT Authentication avec FastAPI</li>
+<li>Vue Router pour SPA</li>
+<li>SQLAlchemy ORM best practices</li>
+<li>Writing effective Pytest tests</li>
+<li>Cypress E2E testing guide</li>
+</ul>
+
+<h2>7.5 Exemples de wireframes</h2>
+
+<h3>7.5.1 Page de login</h3>
+
+<pre>
+┌─────────────────────────────────────────┐
+│                                         │
+│           🎾 CORPO PADEL                │
+│                                         │
+│     ┌─────────────────────────────┐    │
+│     │  Email                      │    │
+│     │  ________________________   │    │
+│     │                             │    │
+│     │  Mot de passe               │    │
+│     │  ________________________   │    │
+│     │                             │    │
+│     │      [ Se connecter ]       │    │
+│     │                             │    │
+│     │  Tentatives restantes: 5    │    │
+│     └─────────────────────────────┘    │
+│                                         │
+└─────────────────────────────────────────┘
+</pre>
+
+<h3>7.5.2 Planning (vue joueur)</h3>
+
+<pre>
+┌─────────────────────────────────────────┐
+│  🏠 Accueil | 📅 Planning | ⚽ Matchs   │
+│  📊 Résultats | 👤 Profil               │
+├─────────────────────────────────────────┤
+│                                         │
+│  PLANNING NOVEMBRE 2025                 │
+│                                         │
+│  [<]  NOVEMBRE 2025  [>]                │
+│                                         │
+│  L  M  M  J  V  S  D                    │
+│              1  2  3                    │
+│  4  5  6  7  8 [9] 10                   │
+│  11 12 13 14 ●15 16 17                  │
+│  18 19 20 ●22 23 24                     │
+│  25 26 27 28 29 30                      │
+│                                         │
+│  ● = Événements planifiés               │
+│                                         │
+│  DÉTAILS DU 15 NOVEMBRE                 │
+│  ┌───────────────────────────────────┐ │
+│  │ 19:30 - Piste 1                   │ │
+│  │ Tech Corp vs Innov Ltd            │ │
+│  └───────────────────────────────────┘ │
+│                                         │
+└─────────────────────────────────────────┘
+</pre>
+
+<h3>7.5.3 Administration</h3>
+
+<pre>
+┌─────────────────────────────────────────┐
+│  ADMINISTRATION                         │
+├─────────────────────────────────────────┤
+│                                         │
+│  [Joueurs] [Équipes] [Poules] [Comptes]│
+│                                         │
+│  GESTION DES JOUEURS                    │
+│                                         │
+│  [+ Nouveau joueur]        🔍 Recherche │
+│                                         │
+│  ┌─────────────────────────────────────┐│
+│  │ Nom      Prénom   Entreprise  📝 🗑 ││
+│  ├─────────────────────────────────────┤│
+│  │ Dupont   Jean     Tech Corp   ✏️ ❌ ││
+│  │ Martin   Alice    Innov Ltd   ✏️ ❌ ││
+│  │ Durand   Bob      StartCo     ✏️ ❌ ││
+│  └─────────────────────────────────────┘│
+│                                         │
+│  Total: 3 joueurs                       │
+│                                         │
+└─────────────────────────────────────────┘
+</pre>
+
+<h2>7.6 Règles métier récapitulatives</h2>
+
+<table>
+<tr>
+    <th>Entité</th>
+    <th>Règle</th>
+</tr>
+<tr>
+    <td>Joueur</td>
+    <td>Tous les champs obligatoires doivent être renseignés</td>
+</tr>
+<tr>
+    <td>Joueur</td>
+    <td>Numéro de licence unique au format LXXXXXX</td>
+</tr>
+<tr>
+    <td>Joueur</td>
+    <td>Email unique</td>
+</tr>
+<tr>
+    <td>Joueur</td>
+    <td>Suppression impossible si dans une équipe</td>
+</tr>
+<tr>
+    <td>Équipe</td>
+    <td>Les 2 joueurs doivent être de la même entreprise</td>
+</tr>
+<tr>
+    <td>Équipe</td>
+    <td>Un joueur ne peut être que dans une équipe par saison</td>
+</tr>
+<tr>
+    <td>Équipe</td>
+    <td>Modification/suppression impossible si matchs joués</td>
+</tr>
+<tr>
+    <td>Poule</td>
+    <td>Exactement 6 équipes obligatoires</td>
+</tr>
+<tr>
+    <td>Poule</td>
+    <td>Nom unique</td>
+</tr>
+<tr>
+    <td>Événement</td>
+    <td>Date >= aujourd'hui</td>
+</tr>
+<tr>
+    <td>Événement</td>
+    <td>1 à 3 matchs par événement</td>
+</tr>
+<tr>
+    <td>Événement</td>
+    <td>Suppression impossible si matchs terminés</td>
+</tr>
+<tr>
+    <td>Match</td>
+    <td>Une piste ne peut accueillir qu'un match par créneau</td>
+</tr>
+<tr>
+    <td>Match</td>
+    <td>Une équipe ne peut jouer qu'un match par événement</td>
+</tr>
+<tr>
+    <td>Match</td>
+    <td>Suppression uniquement si statut A_VENIR</td>
+</tr>
+<tr>
+    <td>Score</td>
+    <td>Format "X-Y, X-Y" ou "X-Y, X-Y, X-Y"</td>
+</tr>
+<tr>
+    <td>Classement</td>
+    <td>Victoire = 3 points, Défaite = 0 point</td>
+</tr>
+<tr>
+    <td>Login</td>
+    <td>Blocage 30 min après 5 tentatives échouées</td>
+</tr>
+<tr>
+    <td>Mot de passe</td>
+    <td>Min 12 caractères, maj, min, chiffre, spécial</td>
+</tr>
+</table>
+<pre>
+    # Application Corpo Padel
+    
+    ## Description
+    Application de gestion de tournois corporatifs de padel.
+    
+    ## Prérequis
+    - Python 3.11+
+    - Node.js 18+
+    - SQLite 3
+    
+    ## Installation
+    
+    ### Backend
+    ```bash
+    cd backend
+    python -m venv venv
+    
+    # Linux/Mac
+    source venv/bin/activate
+    
+    # Windows
+    venv\Scripts\activate
+    
+    pip install -r requirements.txt
+    ```
+    
+    ### Frontend
+    ```bash
+    cd frontend
+    npm install
+    ```
+    
+    ## Configuration
+    
+    ### Backend
+    Créer un fichier `.env` dans le dossier backend :
+    ```
+    DATABASE_URL=sqlite:///./padel_corpo.db
+    SECRET_KEY=votre-cle-secrete-ici
+    ```
+    
+    ### Frontend
+    Créer un fichier `.env` dans le dossier frontend :
+    ```
+    VITE_API_BASE_URL=http://localhost:8000/api/v1
+    ```
+    
+    ## Lancement
+    
+    ### Backend
+    ```bash
+    cd backend
+    uvicorn app.main:app --reload --port 8000
+    ```
+    
+    Le backend sera accessible sur http://localhost:8000
+    
+    ### Frontend
+    ```bash
+    cd frontend
+    npm run dev
+    ```
+    
+    Le frontend sera accessible sur http://localhost:5173
+    
+    ## Comptes de test
+    
+    ### Administrateur
+    - Email: admin@padel.com
+    - Mot de passe: Admin@2025!
+    
+    ### Joueur
+    - Email: joueur@padel.com
+    - Mot de passe: Joueur@2025!
+    
+    ## Tests
+    
+    ### Tests unitaires backend
+    ```bash
+    cd backend
+    pytest
+    pytest --cov=app --cov-report=html
+    ```
+    
+    ### Tests E2E
+    ```bash
+    cd frontend
+    npx cypress open
+    ```
+    
+    ## Structure du projet
+    
+    ```
+    .
+    ├── backend/
+    │   ├── app/
+    │   │   ├── api/          # Routes API
+    │   │   ├── models/       # Modèles SQLAlchemy
+    │   │   ├── schemas/      # Schémas Pydantic
+    │   │   ├── services/     # Logique métier
+    │   │   └── main.py       # Point d'entrée
+    │   └── tests/
+    ├── frontend/
+    │   ├── src/
+    │   │   ├── components/   # Composants Vue
+    │   │   ├── views/        # Pages
+    │   │   ├── router/       # Configuration routing
+    │   │   └── App.vue
+    │   └── cypress/
+    └── README.md
+    ```
+    
+    ## Fonctionnalités implémentées
+    
+    - ✅ Authentification JWT avec anti-brute force
+    - ✅ Gestion des joueurs, équipes, poules
+    - ✅ Planning et matchs
+    - ✅ Résultats et classements
+    - ✅ Administration
+    - ✅ Profils utilisateurs
+    
+    ## Sécurité
+    
+    - Hashing des mots de passe avec bcrypt
+    - Protection anti-brute force (5 tentatives max)
+    - Validation des entrées (Pydantic + frontend)
+    - Protection XSS
+    - Utilisation exclusive de l'ORM (pas de SQL brut)
+    - Headers de sécurité
+    
+    ## Auteurs
+    [Vos noms]
+    
+    ## Licence
+    Projet pédagogique - Formation Ingénieur
+    ```
+    </pre>
+    
+    <h2>7.9 Checklist avant rendu</h2>
+    
+    <div class="success-box">
+    <strong>Vérifiez ces points avant de rendre votre projet :</strong>
+    </div>
+    
+    <pre>
+    □ L'application démarre correctement en suivant le README
+    □ Tous les comptes de test fonctionnent
+    □ Le mécanisme anti-brute force est opérationnel
+    □ Les mots de passe sont hashés dans la base
+    □ Toutes les validations sont en place
+    □ Les tests unitaires passent (couverture >= 70%)
+    □ Les tests E2E passent
+    □ Le rapport PDF est complet (10-15 pages)
+    □ Le code est commenté et propre
+    □ Les fichiers .env ne contiennent pas de vraies valeurs sensibles
+    □ Le fichier .gitignore exclut venv/, node_modules/, .env
+    □ Les requirements.txt et package.json sont à jour
+    □ Aucune erreur console dans le frontend
+    □ Aucune erreur dans les logs backend
+    □ Les messages d'erreur sont clairs pour l'utilisateur
+    □ La navigation entre les pages fonctionne
+    □ Les rôles sont correctement vérifiés
+    □ Les routes protégées ne sont pas accessibles sans auth
+    □ Le classement se calcule correctement
+    □ Les filtres de matchs fonctionnent
+    □ Les formulaires ont une validation temps réel
+    </pre>
+    
+    <h2>7.10 Calendrier suggéré (12h)</h2>
+    
+    <table>
+        <tr>
+            <th>Heure</th>
+            <th>Tâche</th>
+        </tr>
+        <tr>
+            <td>H0-H1</td>
+            <td>Prise en main du kit de démarrage, compréhension du CDC</td>
+        </tr>
+        <tr>
+            <td>H1-H3</td>
+            <td>Modèle de données + API joueurs/équipes/poules</td>
+        </tr>
+        <tr>
+            <td>H3-H5</td>
+            <td>API événements/matchs + Frontend (composants de base)</td>
+        </tr>
+        <tr>
+            <td>H5-H7</td>
+            <td>Pages Planning, Matchs, Résultats (frontend + backend)</td>
+        </tr>
+        <tr>
+            <td>H7-H8</td>
+            <td>Page Administration + Gestion des comptes</td>
+        </tr>
+        <tr>
+            <td>H8-H9</td>
+            <td>Profil utilisateur + Upload photo</td>
+        </tr>
+        <tr>
+            <td>H9-H10</td>
+            <td>Tests unitaires (backend) + Tests E2E</td>
+        </tr>
+        <tr>
+            <td>H10-H11</td>
+            <td>Corrections bugs, améliorations sécurité, tests complémentaires</td>
+        </tr>
+        <tr>
+            <td>H11-H12</td>
+            <td>Rédaction du rapport technique</td>
+        </tr>
+    </table>
+    
+    <div class="warning-box">
+    <strong>Conseil :</strong> Faites des commits réguliers pour ne pas perdre votre travail. Testez au fur et à mesure plutôt que tout à la fin.
+    </div>
+    
+    ---
+    
+    <div style="text-align: center; margin-top: 50px; padding: 30px; background-color: #f8fafc; border-radius: 10px;">
+        <h2 style="color: #1e40af;">Bon courage !</h2>
+        <p style="font-size: 14px; color: #94a3b8;">N'hésitez pas à consulter la documentation officielle des frameworks utilisés.</p>
+        <p style="margin-top: 30px; font-size: 12px; color: #cbd5e1;">
+            <strong>Version 1.0</strong> - Octobre 2025<br>
+            Cahier des charges - Projet pédagogique Test & Sécurité
+        </p>
+    </div>
+    
+    <script>
+    // Fonction pour générer un PDF (pour impression ou export)
+    window.onload = function() {
+        // Pas de script nécessaire pour la version print
+        console.log("Cahier des charges chargé. Utilisez Ctrl+P pour imprimer ou sauvegarder en PDF.");
+    };
+    </script>
+
+        <!-- STARTER KIT PAGE -->
+        <div id="starter" class="page starter-kit">
+            <h1>💻 Starter Kit - Corpo Padel</h1>
+            
+            <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 2rem;">
+                Kit de démarrage prêt à l'emploi pour votre projet pédagogique
+            </p>
+
+            <h2>📦 Contenu du Kit</h2>
+            
+            <h3>Backend (FastAPI)</h3>
+            <pre>
+backend/
+├── app/
+│   ├── api/
+│   │   ├── auth.py          <span class="badge">✅</span> Routes d'authentification
+│   │   └── deps.py          <span class="badge">✅</span> Dépendances (get_current_user)
+│   ├── core/
+│   │   ├── config.py        <span class="badge">✅</span> Configuration
+│   │   └── security.py      <span class="badge">✅</span> JWT + hashing
+│   ├── models/
+│   │   └── models.py        <span class="badge">✅</span> User + LoginAttempt
+│   ├── schemas/
+│   │   └── auth.py          <span class="badge">✅</span> Schémas Pydantic
+│   ├── database.py          <span class="badge">✅</span> Configuration SQLAlchemy
+│   └── main.py              <span class="badge">✅</span> Application FastAPI
+├── tests/
+│   ├── conftest.py          <span class="badge">✅</span> Fixtures
+│   ├── test_auth.py         <span class="badge">✅</span> Tests authentification
+│   ├── test_security.py     <span class="badge">✅</span> Tests sécurité
+│   └── test_validation.py   <span class="badge">✅</span> Tests validation
+├── .env.example
+├── requirements.txt
+└── README.md
+            </pre>
+
+            <h3>Frontend (VueJS)</h3>
+            <pre>
+frontend/
+├── src/
+│   ├── components/
+│   │   └── NavBar.vue       <span class="badge">✅</span> Barre de navigation
+│   ├── router/
+│   │   └── index.js         <span class="badge">✅</span> Routing avec guards
+│   ├── services/
+│   │   └── api.js           <span class="badge">✅</span> Client Axios + intercepteurs
+│   ├── stores/
+│   │   └── auth.js          <span class="badge">✅</span> Store Pinia authentification
+│   ├── views/
+│   │   ├── HomePage.vue     <span class="badge">✅</span> Page d'accueil
+│   │   └── LoginPage.vue    <span class="badge">✅</span> Page de connexion
+│   ├── App.vue
+│   └── main.js
+├── cypress/
+│   ├── e2e/
+│   │   ├── auth.cy.js       <span class="badge">✅</span> Tests E2E auth
+│   │   └── navigation.cy.js <span class="badge">✅</span> Tests navigation
+│   └── support/
+│       └── commands.js      <span class="badge">✅</span> Commandes custom
+├── .env.example
+├── package.json
+└── README.md
+            </pre>
+
+            <h2>🚀 Installation Rapide</h2>
+
+            <h3>1. Cloner le repository</h3>
+            <pre>git clone https://github.com/AndreyPividori/PolytechTours-PadelStarterKit.git
+cd PolytechTours-PadelStarterKit</pre>
+
+            <h3>2. Installation Backend</h3>
+            <pre>cd backend
+
+# Créer l'environnement virtuel
+python -m venv venv
+
+# Activer l'environnement
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
+
+# Installer les dépendances
+pip install -r requirements.txt
+
+# Configuration
+cp .env.example .env
+
+# Générer une SECRET_KEY
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+# Copier la clé générée dans le fichier .env
+
+# Initialiser la base de données
+python -c "from app.database import init_db; init_db()"
+
+# Lancer le serveur
+uvicorn app.main:app --reload --port 8000</pre>
+
+            <div style="background: #d1fae5; padding: 1rem; border-radius: 5px; margin: 1rem 0; border-left: 4px solid #10b981;">
+                <strong>✅ Backend prêt !</strong><br>
+                API : <a href="http://localhost:8000" target="_blank">http://localhost:8000</a><br>
+                Documentation : <a href="http://localhost:8000/docs" target="_blank">http://localhost:8000/docs</a>
+            </div>
+
+            <h3>3. Installation Frontend (nouveau terminal)</h3>
+            <pre>cd frontend
+
+# Installer les dépendances
+npm install
+
+# Configuration
+cp .env.example .env
+
+# Lancer le serveur de développement
+npm run dev</pre>
+
+            <div style="background: #d1fae5; padding: 1rem; border-radius: 5px; margin: 1rem 0; border-left: 4px solid #10b981;">
+                <strong>✅ Frontend prêt !</strong><br>
+                Application : <a href="http://localhost:5173" target="_blank">http://localhost:5173</a>
+            </div>
+
+            <h2>🔐 Compte de Test</h2>
+            <div style="background: #eff6ff; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <p><strong>Email :</strong> <code>admin@padel.com</code></p>
+                <p><strong>Mot de passe :</strong> <code>Admin@2025!</code></p>
+                <p style="margin-top: 1rem; color: #64748b; font-size: 0.9rem;">
+                    Ce compte administrateur est créé automatiquement lors de l'initialisation de la base de données.
+                </p>
+            </div>
+
+            <h2>✅ Fonctionnalités Implémentées</h2>
+            <ul>
+                <li>✅ <strong>Authentification JWT</strong> : Système complet avec génération et validation de tokens</li>
+                <li>✅ <strong>Anti-brute force</strong> : Blocage automatique après 5 tentatives échouées pendant 30 minutes</li>
+                <li>✅ <strong>Hashing des mots de passe</strong> : Utilisation de bcrypt pour sécuriser les mots de passe</li>
+                <li>✅ <strong>Page d'accueil</strong> : Interface d'accueil responsive avec message de bienvenue</li>
+                <li>✅ <strong>Page de login</strong> : Formulaire de connexion avec validation et gestion des erreurs</li>
+                <li>✅ <strong>Navigation protégée</strong> : Vue Router avec guards pour protéger les routes</li>
+                <li>✅ <strong>Store d'authentification</strong> : Gestion d'état avec Pinia</li>
+                <li>✅ <strong>Client API</strong> : Axios configuré avec intercepteurs pour les tokens</li>
+                <li>✅ <strong>Tests unitaires</strong> : Exemples de tests avec Pytest</li>
+                <li>✅ <strong>Tests E2E</strong> : Exemples de tests avec Cypress</li>
+            </ul>
+
+            <h2>📝 À Développer</h2>
+            <p>Les fonctionnalités suivantes doivent être développées selon le cahier des charges :</p>
+            <ul>
+                <li>🔲 Gestion des joueurs (CRUD complet)</li>
+                <li>🔲 Gestion des équipes (création, modification, suppression)</li>
+                <li>🔲 Gestion des poules (6 équipes par poule)</li>
+                <li>🔲 Planning avec calendrier mensuel</li>
+                <li>🔲 Gestion des événements (1 à 3 matchs par événement)</li>
+                <li>🔲 Liste des matchs à venir (30 prochains jours)</li>
+                <li>🔲 Saisie et affichage des résultats</li>
+                <li>🔲 Classement général des entreprises</li>
+                <li>🔲 Interface d'administration complète</li>
+                <li>🔲 Profil utilisateur avec upload de photo</li>
+                <li>🔲 Tests complets (couverture ≥ 70%)</li>
+            </ul>
+
+            <h2>🧪 Lancer les Tests</h2>
+
+            <h3>Tests Backend (Pytest)</h3>
+            <pre>cd backend
+source venv/bin/activate  # ou venv\Scripts\activate
+
+# Lancer tous les tests
+pytest
+
+# Avec couverture de code
+pytest --cov=app --cov-report=html
+
+# Ouvrir le rapport de couverture
+# Le fichier htmlcov/index.html contient le rapport détaillé</pre>
+
+            <h3>Tests E2E (Cypress)</h3>
+            <pre>cd frontend
+
+# Mode interactif (recommandé pour le développement)
+npx cypress open
+
+# Mode headless (pour CI/CD)
+npx cypress run</pre>
+
+            <h2>🔧 Dépannage</h2>
+
+            <h3>Erreur : "Port 8000 already in use"</h3>
+            <pre># Linux/Mac
+lsof -ti:8000 | xargs kill -9
+
+# Windows
+netstat -ano | findstr :8000
+taskkill /PID &lt;PID&gt; /F</pre>
+
+            <h3>Erreur : "Module not found" (Backend)</h3>
+            <pre># Vérifier que l'environnement virtuel est activé
+# Vous devriez voir (venv) dans votre terminal
+
+pip install -r requirements.txt</pre>
+
+            <h3>Erreur : CORS</h3>
+            <p>Vérifiez que <code>ALLOWED_ORIGINS</code> dans <code>backend/.env</code> correspond à l'URL du frontend :</p>
+            <pre>ALLOWED_ORIGINS=http://localhost:5173</pre>
+
+            <h3>Erreur : "Cannot find module" (Frontend)</h3>
+            <pre>cd frontend
+rm -rf node_modules package-lock.json
+npm install</pre>
+
+            <h2>🌿 Workflow Git Recommandé</h2>
+
+            <h3>Créer votre propre repository</h3>
+            <pre># Après avoir cloné le starter kit
+cd PolytechTours-PadelStarterKit
+
+# Supprimer le remote d'origine
+git remote remove origin
+
+# Ajouter votre remote
+git remote add origin &lt;url-de-votre-nouveau-repo&gt;
+
+# Créer une branche develop
+git checkout -b develop
+
+# Pousser sur votre repository
+git push -u origin main
+git push -u origin develop</pre>
+
+            <h3>Workflow de développement</h3>
+            <pre># Créer une branche pour chaque fonctionnalité
+git checkout develop
+git checkout -b feature/gestion-joueurs
+
+# Développer, tester, commiter
+git add .
+git commit -m "feat: ajout CRUD joueurs"
+
+# Pousser la branche
+git push origin feature/gestion-joueurs
+
+# Merger dans develop après validation
+git checkout develop
+git merge feature/gestion-joueurs</pre>
+
+            <h2>📚 Structure des Commits</h2>
+            <p>Utilisez des messages de commit clairs avec préfixes :</p>
+            <ul>
+                <li><code>feat:</code> nouvelle fonctionnalité</li>
+                <li><code>fix:</code> correction de bug</li>
+                <li><code>test:</code> ajout/modification de tests</li>
+                <li><code>docs:</code> documentation</li>
+                <li><code>refactor:</code> refactoring</li>
+                <li><code>style:</code> formatage</li>
+            </ul>
+            <pre>git commit -m "feat: ajout de la gestion des équipes"
+git commit -m "fix: correction bug anti-brute force"
+git commit -m "test: ajout tests pour les matchs"</pre>
+
+            <h2>🏆 Conseils pour Réussir</h2>
+            <div style="background: #fef3c7; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border-left: 4px solid #f59e0b;">
+                <h3 style="margin-top: 0;">💡 Recommandations importantes</h3>
+                <ul>
+                    <li><strong>Commencez par le modèle de données</strong> : Créez d'abord toutes les tables nécessaires</li>
+                    <li><strong>Développez par itération</strong> : Implémentez une fonctionnalité complète (backend + frontend + tests) avant de passer à la suivante</li>
+                    <li><strong>Testez continuellement</strong> : Ne laissez pas les tests pour la fin, écrivez-les au fur et à mesure</li>
+                    <li><strong>Commits réguliers</strong> : Faites des commits fréquents avec des messages clairs</li>
+                    <li><strong>Lisez la documentation</strong> : FastAPI et Vue ont d'excellentes documentations officielles</li>
+                    <li><strong>Réutilisez le code existant</strong> : Le pattern d'authentification peut être réutilisé pour d'autres endpoints</li>
+                    <li><strong>Validez partout</strong> : Backend ET frontend pour une meilleure expérience utilisateur</li>
+                </ul>
+            </div>
+
+            <h2>📞 Ressources Utiles</h2>
+            <ul>
+                <li><strong>Repository GitHub :</strong> <a href="https://github.com/AndreyPividori/PolytechTours-PadelStarterKit" target="_blank">PolytechTours-PadelStarterKit</a></li>
+                <li><strong>Documentation FastAPI :</strong> <a href="https://fastapi.tiangolo.com/" target="_blank">https://fastapi.tiangolo.com/</a></li>
+                <li><strong>Documentation VueJS 3 :</strong> <a href="https://vuejs.org/" target="_blank">https://vuejs.org/</a></li>
+                <li><strong>Documentation SQLAlchemy :</strong> <a href="https://docs.sqlalchemy.org/" target="_blank">https://docs.sqlalchemy.org/</a></li>
+                <li><strong>Documentation Pytest :</strong> <a href="https://docs.pytest.org/" target="_blank">https://docs.pytest.org/</a></li>
+                <li><strong>Documentation Cypress :</strong> <a href="https://docs.cypress.io/" target="_blank">https://docs.cypress.io/</a></li>
+            </ul>
+
+            <div style="background: #d1fae5; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border-left: 4px solid #10b981; text-align: center;">
+                <h3 style="margin-top: 0;">🎉 Vous êtes prêt !</h3>
+                <p>Tout le nécessaire est en place pour commencer votre projet. Bon développement ! 🎾</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p><strong>Corpo Padel</strong> - Projet Pédagogique</p>
+        <p>Test et Sécurité - Qualité Logiciel - Polytech Tours</p>
+        <p style="margin-top: 1rem;">
+            <a href="https://github.com/AndreyPividori/PolytechTours-PadelStarterKit" target="_blank">📦 Repository GitHub</a>
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            Version 1.0 - Octobre 2025
+        </p>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        function navigateTo(page) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+
+            // Afficher la page sélectionnée
+            document.getElementById(page).classList.add('active');
+
+            // Mettre à jour les liens actifs
+            document.querySelectorAll('.navbar-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Gestion des clics sur les liens de navigation
+        document.querySelectorAll('.navbar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.dataset.page;
+                navigateTo(page);
+            });
+        });
+
+        // Log pour debug
+        console.log('📦 Application Corpo Padel chargée !');
+        console.log('🔗 Repository: https://github.com/AndreyPividori/PolytechTours-PadelStarterKit');
+    </script>
+</body>
+</html>
